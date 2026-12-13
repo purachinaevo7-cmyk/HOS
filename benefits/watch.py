@@ -5,6 +5,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse as url
 import urllib.request as http
 import xml.etree.ElementTree as ET
@@ -65,7 +66,7 @@ def select(seen):
                 if i == 0 and not re.search(r'福利厚生|育休|休暇|手当|補助|支援制度', title):
                     continue
                 if i == 1 and not re.search(
-                    r'employee benefits|staff benefits|parental leave|paid leave|workplace wellness|benefits for (employees|workers)|employee wellness|employee perks', title, re.I
+                    r'employee benefits|staff benefits|parental leave|paid leave|workplace wellness|benefits for (employees|workers)|employee wellness|employee perks', title.split(' - ')[0], re.I
                 ):
                     continue
                 key = re.sub(r'\W', '', title.split(' - ')[0].split(' — ')[0].lower())
@@ -125,8 +126,10 @@ def notify():
         lines = ['福利厚生3.0 ｜ 日報を生成できませんでした。Actionsを確認してください。']
     payload = json.dumps(dict(content='\n'.join(lines), allowed_mentions={'parse':[]})).encode()
     try:
-        with http.urlopen(http.Request(hook, data=payload, headers={'Content-Type':'application/json'}), timeout=20):
+        with http.urlopen(http.Request(hook, data=payload, headers={'Content-Type':'application/json', 'User-Agent':'DiscordBot (https://github.com/purachinaevo7-cmyk/HOS, 1.0)'}), timeout=20):
             pass
+    except urllib.error.HTTPError as exc:
+        raise RuntimeError(f'Discord HTTP {exc.code}') from None
     except Exception:
         raise RuntimeError('Discord配信失敗') from None
 
