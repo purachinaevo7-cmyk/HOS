@@ -1,0 +1,39 @@
+name: Benefits Watch
+on:
+  schedule:
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/benefits-watch.yml', 'benefits/watch.py']
+permissions:
+  contents: write
+concurrency:
+  group: benefits-watch
+  cancel-in-progress: false
+jobs:
+  digest:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Collect
+        id: collect
+        run: python3 benefits/watch.py
+      - name: Archive
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add benefits/*.md benefits/archive.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Archive daily Benefits Watch'
+            git push origin HEAD:main
+          fi
+      - name: Discord
+        if: success() || steps.collect.outcome == 'failure'
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python3 benefits/watch.py notify
