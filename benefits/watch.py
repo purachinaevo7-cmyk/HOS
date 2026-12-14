@@ -198,7 +198,11 @@ CHECKS = {
 
 def classify(title, label):
     if label == '研究':
+        if re.search('portfolio optim|investment strateg|asset allocation|option pricing|optimal investment',title,re.I):
+            return None
         return '学術研究'
+    if re.search('承認済|承認した|承認を受け|approves?|approved|adopted',title,re.I) and re.search('government|政府|委員会|council|board',title,re.I):
+        return None
     if re.search('改正案|改正を検討|施行予定案|法案(?!が?成立)|検討|審議|大綱|方針|要望|議論|答申|見通し|propos|consultation|debate',title,re.I):
         if re.search('政府|省|庁|審議|法案|施行|大綱|税制|改正|国会|government|regulat|legisl|department|bill',title,re.I):
             return '政府議論'
@@ -207,7 +211,7 @@ def classify(title, label):
         return '法改正'
     if re.search('調査|統計|割合|導入率|平均|実態|survey|poll|statistics|% of (?:employ|worker)',title,re.I):
         return '統計'
-    if re.search('政府|厚生労働|財務省|金融庁|国税庁|部会|諮問|ministry|government',title,re.I):
+    if re.search('諮問|部会で議論|public consultation',title,re.I):
         return '政府議論'
     if re.search('導入|改定|拡充|新設|増額|引き上げ|廃止|刷新|開始|採用|移行|変更|見直し|新設|撤廃|launch|introduc|expand|adopt|rolls out|increases|switches',title,re.I):
         if not re.search('販売開始|提供開始|キャンペーン|セミナー|募集開始|サービス開始|受賞|提供を開始',title):
