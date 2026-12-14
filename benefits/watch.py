@@ -46,10 +46,26 @@ def read(endpoint, params):
         return response.read(5000000)
 
 
+@lru_cache(maxsize=1)
+def translator():
+    from transformers import MarianMTModel, MarianTokenizer
+    model = 'Helsinki-NLP/opus-mt-en-jap'
+    return MarianTokenizer.from_pretrained(model), MarianMTModel.from_pretrained(model).eval()
+
+
 @lru_cache(maxsize=250)
 def japanese(value):
     if re.search('[ぁ-んァ-ヶ一-龠]', value) and not re.search(r'[A-Za-z]+(?: [A-Za-z]+){4}', value):
         return value
+    try:
+        tok, model = translator()
+        inputs = tok(value, return_tensors='pt', truncation=True, max_length=400)
+        output = model.generate(**inputs, num_beams=3, max_new_tokens=180, no_repeat_ngram_size=5)
+        result = tok.decode(output[0], skip_special_tokens=True)
+        if re.search('[ぁ-んァ-ヶ一-龠]', result):
+            return result
+    except Exception as exc:
+        print('翻訳モデル',type(exc).__name__,str(exc)[:150])
     try:
         data = json.loads(read('https://api.mymemory.translated.net/get', dict(q=value,langpair='en|ja')))
         result = data['responseData']['translatedText']

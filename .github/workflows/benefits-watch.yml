@@ -15,11 +15,16 @@ jobs:
   digest:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Install English to Japanese translator
+        continue-on-error: true
+        run: |
+          python3 -m pip install 'torch>=2.6,<3' --index-url https://download.pytorch.org/whl/cpu
+          python3 -m pip install 'transformers>=4.48,<5' sentencepiece sacremoses
       - name: Preview without delivery
         if: github.event_name == 'push'
         run: python3 benefits/watch.py --preview
