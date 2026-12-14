@@ -48,9 +48,9 @@ def read(endpoint, params):
 
 @lru_cache(maxsize=1)
 def translator():
-    from transformers import MarianMTModel, MarianTokenizer
-    model = 'Helsinki-NLP/opus-mt-en-jap'
-    return MarianTokenizer.from_pretrained(model), MarianMTModel.from_pretrained(model).eval()
+    from transformers import M2M100ForConditionalGeneration, M2M100Tokenizer
+    model = 'facebook/m2m100_418M'
+    return M2M100Tokenizer.from_pretrained(model, src_lang="en"), M2M100ForConditionalGeneration.from_pretrained(model).eval()
 
 
 @lru_cache(maxsize=250)
@@ -60,7 +60,7 @@ def japanese(value):
     try:
         tok, model = translator()
         inputs = tok(value, return_tensors='pt', truncation=True, max_length=400)
-        output = model.generate(**inputs, num_beams=3, max_new_tokens=180, no_repeat_ngram_size=5)
+        output = model.generate(**inputs, forced_bos_token_id=tok.get_lang_id("ja"), num_beams=3, max_new_tokens=180, no_repeat_ngram_size=5)
         result = tok.decode(output[0], skip_special_tokens=True)
         if re.search('[ぁ-んァ-ヶ一-龠]', result):
             return result
@@ -148,10 +148,12 @@ def localize(row):
     row['original'] = row['title']
     row['title'] = japanese(row['title'])
     source = row['source']
-    try:
-        name = japanese(source)
-    except ValueError:
-        name = ('掲載誌' if row['label']=='研究' else '配信元')+'「'+source+'」'
+    names = {'www.tv-tokyo.co.jp':'テレビ東京','NPR':'米国公共ラジオ',
+             'Employee Benefits':'エンプロイー・ベネフィッツ','Yahoo Finance':'ヤフーファイナンス',
+             'Investing.com Canada':'インベスティング・ドットコム カナダ版',
+             'Reuters':'ロイター','BBC':'英国放送協会','CNBC':'米国経済専門局ＣＮＢＣ'}
+    name = names.get(source, source if re.search('[ぁ-んァ-ヶ一-龠]',source) else
+                     ('研究掲載誌' if row['label']=='研究' else '報道・発表元'))
     row['source'] = name if source in name else name+'（'+source+'）'
     return row
 
@@ -202,7 +204,7 @@ def generate():
         return
     rows, failed = select({r['key'] for day in history for r in day['rows']})
     if '--preview' in sys.argv:
-        print('候補', [(r['label'],r['topic'],r['title'],r['source']) for r in rows], failed)
+        print('候補', [(r['original'],r['label'],r['topic'],r['title'],r['source']) for r in rows], failed)
         if not rows:
             raise RuntimeError('検索・翻訳の動作を確認できません')
         return
