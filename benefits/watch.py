@@ -143,12 +143,26 @@ def candidates(job):
         return None
 
 
+def normalize(text):
+    for pattern, term in [
+        ('(?:定義された|定義済みの?)(?:寄付|貢献|拠出)(?:年金)?(?:計画|プラン|制度)?','確定拠出年金'),
+        ('(?:定義された|定義済みの?)(?:利益|給付)(?:年金)?(?:計画|プラン|制度)?','確定給付年金'),
+        ('欧州通話オプション','欧州型コールオプション'),
+        ('プライベート株式','未公開株式'),
+        ('雇用主支援の健康保険','企業が提供する医療保険'),
+        ('グループ生命保険','団体生命保険'),
+        ('食事券のバウチャー','食事券'),
+    ]:
+        text = re.sub(pattern,term,text)
+    return text
+
+
 def localize(row):
     row = row.copy()
     row['original'] = row['title']
-    row['title'] = japanese(row['title'])
+    row['title'] = normalize(japanese(row['title']))
     source = row['source']
-    names = {'www.tv-tokyo.co.jp':'テレビ東京','NPR':'米国公共ラジオ',
+    names = {'Mathematics':'数学誌マセマティクス','RamaOnHealthcare':'ラマ・オン・ヘルスケア','www.tv-tokyo.co.jp':'テレビ東京','NPR':'米国公共ラジオ',
              'Employee Benefits':'エンプロイー・ベネフィッツ','Yahoo Finance':'ヤフーファイナンス',
              'Investing.com Canada':'インベスティング・ドットコム カナダ版',
              'Reuters':'ロイター','BBC':'英国放送協会','CNBC':'米国経済専門局ＣＮＢＣ'}
