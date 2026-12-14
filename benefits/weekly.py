@@ -20,23 +20,12 @@ END = MONDAY - dt.timedelta(days=1)
 PNG = OUT / f'{START}.png'
 REPORT = OUT / f'{START}.md'
 
-# Editorial prompts, not findings attributed to the source.
-ANGLES = [
-    ('共同親権', '共同親権と子育て', '別居していても、子どもの通院に付き添える？', '休暇の要件に同居条件があるか確認しよう。'),
-    ('pension|retirement', '年金情報', '将来の受取額、どこで確認できる？', '必要な情報に何分でたどり着けるか試そう。'),
-    ('epilepsy|disclosure', '職場での相談', '病気のこと、誰まで伝わるのかな？', '相談前に、情報の共有範囲を説明しよう。'),
-    ('育児|介護|parental|caregiv', '育児・介護', '急に休むとき、引き継ぎが心配。', '代理を頼める人と手順をチームで決めよう。'),
-    ('健康|health|wellness', '健康支援', '勤務時間中に相談してもいいの？', '利用できる時間帯を案内に明記しよう。'),
-    ('休暇|leave|勤務', '働き方', '休みたいけど、同僚に負担がかかりそう。', '休暇取得率と同時に周囲の残業も見よう。'),
-    ('住宅|食事|通勤|生活支援', '生活支援', '申請の手間が気になって後回しに。', '申請完了までの時間を測ってみよう。'),
-]
+from watch import TOPICS
 
 
 def angle(row):
-    for pattern, topic, question, answer in ANGLES:
-        if re.search(pattern, row['title']+' '+row['topic'], re.I):
-            return topic, question, answer
-    return row['topic'], '自分も使える制度なのかな？', '対象者と申請方法を一枚にまとめよう。'
+    topic = row['topic']
+    return topic, *TOPICS[topic][3:]
 
 
 def draw(period, stats, panels):
@@ -87,7 +76,7 @@ def generate():
     OUT.mkdir(exist_ok=True)
     days = [d for d in json.loads((ROOT/'archive.json').read_text())
             if str(START) <= d['date'] <= str(END)]
-    rows = {r['key']:r for d in days for r in d['rows']}
+    rows = {r['key']:r for d in days for r in d['rows'] if r['topic'] in TOPICS and r.get('source')}
     topics = Counter(angle(r)[0] for r in rows.values())
     period = f'{START} 〜 {END}'
     stats = f'日報 {len(days)}/7日分　掲載 {len(rows)}件'
@@ -104,10 +93,13 @@ def generate():
         lines.extend([f'### {topic}（{count}件）', panel[1]+'　'+panel[2]])
         for r in matches:
             title = re.sub(r'[<>\[\]]', '', r['title'])
-            lines.append(f"- {r['label']}・{r['date']} [{title}]({r['link']})")
+            lines.append(f"- {r['label']}・{r['date']}・出典：{r['source']} [{title}]({r['link']})")
     if not panels:
         lines.append('対象期間の掲載記事はありません。')
         panels.append(('掲載記事なし','今週はデータがないの？','日報の取得状況を確認しよう。'))
+    credits = list(dict.fromkeys(r['source'] for r in rows.values()))
+    if credits:
+        lines.insert(2, '出典：'+'、'.join(credits))
     draw(period, stats, panels)
     REPORT.write_text('\n\n'.join(lines)+'\n')
     index = sorted(OUT.glob('????-??-??.md'), reverse=True)
@@ -121,7 +113,8 @@ def send():
     if not re.match(r'https://(?:discordapp|discord)\.com/api/webhooks/', hook):
         raise ValueError('Discord設定を確認してください')
     link = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/blob/main/benefits/weekly/{REPORT.name}"
-    payload = {'content':'**福利厚生3.0 週報**　'+str(START)+' 〜 '+str(END)+'\n全記事と出典　<'+link+'>',
+    sources = next((s for s in REPORT.read_text().splitlines() if s.startswith('出典：')), '')
+    payload = {'content':'**福利厚生3.0 週報**　'+str(START)+' 〜 '+str(END)+'\n'+sources[:1400]+'\n全記事と出典　<'+link+'>',
                'allowed_mentions':{'parse':[]}}
     try:
         result = requests.post(hook, params={'wait':'true'}, timeout=35, allow_redirects=False,

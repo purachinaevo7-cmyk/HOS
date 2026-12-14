@@ -5,7 +5,7 @@ body{max-width:820px;margin:5vh auto;padding:0 5%;background:#f1f6f5;color:#1633
 </style>
 <a href="projects.html#benefits">← HOS / 福利厚生3.0</a>
 <h1>Benefits Watch</h1>国内外の制度と研究 ｜ 見出し・書誌情報からの検討案
-<p><a href="https://github.com/purachinaevo7-cmyk/HOS/tree/main/benefits/weekly">絵で読む月曜週報（初回配信後に公開） →</a></p><input type="search" placeholder="日付・テーマ・原題で検索" aria-label="日報を検索">
+<p><a href="https://github.com/purachinaevo7-cmyk/HOS/tree/main/benefits/weekly">絵で読む月曜週報 →</a></p><input type="search" placeholder="日付・テーマ・見出し・出典で検索" aria-label="日報を検索">
 <main>日報を読み込み中…</main>
 <script>
 const main=document.querySelector('main'), query=document.querySelector('input')
@@ -19,13 +19,14 @@ fetch('benefits/archive.json').then(r=>r.json()).then(days=>{
  function render(){
   main.replaceChildren()
   for(const day of days){
-   const rows=day.rows.filter(r=>[day.date,r.title,r.topic,r.label].join(' ').toLowerCase().includes(query.value.trim().toLowerCase()))
+   const rows=day.rows.filter(r=>[day.date,r.title,r.topic,r.label,r.source,r.original].join(' ').toLowerCase().includes(query.value.trim().toLowerCase()))
    if(!rows.length && query.value)continue
    add(main,'h2',day.date+' ｜ '+rows.length+'件')
    if(day.failed.length)add(main,'p','取得失敗　'+day.failed.join('、'))
    for(const row of rows){
     const card=add(main,'article','')
     add(card,'small',[row.label,row.topic,row.date].join(' ｜ '))
+    if(row.source)add(card,'p','出典：'+row.source)
     const link=add(card,'a',row.title)
     link.style.display='block'
     if(row.link.startsWith('https://'))link.href=row.link
