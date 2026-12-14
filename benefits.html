@@ -19,13 +19,13 @@ fetch('benefits/archive.json').then(r=>r.json()).then(days=>{
  function render(){
   main.replaceChildren()
   for(const day of days){
-   const rows=day.rows.filter(r=>[day.date,r.title,r.topic,r.label,r.source,r.original].join(' ').toLowerCase().includes(query.value.trim().toLowerCase()))
+   const rows=day.rows.filter(r=>[day.date,r.title,r.topic,r.label,r.kind,r.source,r.original].join(' ').toLowerCase().includes(query.value.trim().toLowerCase()))
    if(!rows.length && query.value)continue
    add(main,'h2',day.date+' ｜ '+rows.length+'件')
    if(day.failed.length)add(main,'p','取得失敗　'+day.failed.join('、'))
    for(const row of rows){
     const card=add(main,'article','')
-    add(card,'small',[row.label,row.topic,row.date].join(' ｜ '))
+    add(card,'small',[row.kind,row.label,row.topic,row.date].filter(Boolean).join(' ｜ '))
     if(row.source)add(card,'p','出典：'+row.source)
     const link=add(card,'a',row.title)
     link.style.display='block'

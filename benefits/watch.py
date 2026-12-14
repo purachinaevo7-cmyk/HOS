@@ -106,6 +106,10 @@ def collect(job):
                 yield (p['firstPublicationDate'], p['title'], p.get('journalTitle') or '欧州医学文献データベース',
                        'https://europepmc.org/article/'+p['source']+'/'+p['id'])
     else:
+        suffix = EXTRA.get(region)
+        if suffix:
+            region = 'JP'
+            ja = '('+ja+') ('+suffix+')'
         lang = 'ja' if region == 'JP' else 'en'
         query = ja if region == 'JP' else terms
         rss = ET.fromstring(read('https://news.google.com/rss/search', dict(
@@ -134,9 +138,12 @@ def candidates(job):
             if topic == '食事補助・社員食堂' and re.search('cafeteria plan|給食費|子ども食堂', title, re.I):
                 continue
             key = re.sub(r'\W', '', title.lower())
-            label = '研究' if region in ('論文','研究') else ('国内報道・発表' if region == 'JP' else '海外報道・発表')
-            results.append(dict(key=key, date=date, title=title, source=source, link=link,
-                                topic=topic, label=label, tip=TOPICS[topic][4]))
+            label = '研究' if region in ('論文','研究') else ('国内報道・発表' if region.startswith('JP') else '海外報道・発表')
+            kind = classify(title,label)
+            if not kind:
+                continue
+            results.append(dict(kind=kind,key=key, date=date, title=title, source=source, link=link,
+                                topic=topic, label=label, tip=CHECKS[kind]+' '+TOPICS[topic][4]))
         return results
     except Exception as exc:
         print(topic, region, type(exc).__name__)
@@ -172,8 +179,70 @@ def localize(row):
     return row
 
 
-def select(seen):
-    jobs = [(t,r) for t in TOPICS for r in ('JP','US','GB','CA','AU','IN','SG','研究','論文')]
+from collections import Counter
+
+EXTRA = {
+    'JP法令':'改正 OR 施行 OR 公布 OR 非課税限度額',
+    'JP政策':'審議会 OR 厚生労働省 OR 税制改正大綱 OR 金融庁 OR 国税庁',
+    'JP統計':'調査 OR 統計 OR 導入率 OR 平均額',
+    'JP企業':'導入 OR 改定 OR 拡充 OR 引き上げ',
+}
+CHECKS = {
+    '法改正':'法令原文で公布日・施行日・経過措置を確認し、規程と給与計算への影響を洗い出す。',
+    '企業事例':'対象社員・会社負担額・移行措置を自社の現行制度と比べる。',
+    '統計':'調査年、企業規模、業種、母数を確認し、同規模の企業と比べる。',
+    '政府議論':'決定前の論点として扱い、次の審議日と変更案の影響範囲を追う。',
+    '学術研究':'対象集団、比較群、効果量を原文で確認し、日本の職場に当てはまるか検討する。',
+}
+
+
+def classify(title, label):
+    if label == '研究':
+        return '学術研究'
+    if re.search('改正案|改正を検討|施行予定案|法案(?!が?成立)|検討|審議|大綱|方針|要望|議論|答申|見通し|propos|consultation|debate',title,re.I):
+        if re.search('政府|省|庁|審議|法案|施行|大綱|税制|改正|国会|government|regulat|legisl|department|bill',title,re.I):
+            return '政府議論'
+        return None
+    if re.search(r'法改正|改正.{0,15}法|法が?成立|法案が?成立|公布|施行|税制改正|enacted|signed into law|law takes effect',title,re.I):
+        return '法改正'
+    if re.search('調査|統計|割合|導入率|平均|実態|survey|poll|statistics|% of (?:employ|worker)',title,re.I):
+        return '統計'
+    if re.search('政府|厚生労働|財務省|金融庁|国税庁|部会|諮問|ministry|government',title,re.I):
+        return '政府議論'
+    if re.search('導入|改定|拡充|新設|増額|引き上げ|廃止|刷新|開始|採用|移行|変更|見直し|新設|撤廃|launch|introduc|expand|adopt|rolls out|increases|switches',title,re.I):
+        if not re.search('販売開始|提供開始|キャンペーン|セミナー|募集開始|サービス開始|受賞|提供を開始',title):
+            return '企業事例'
+
+
+def priority(row):
+    domestic = row['label']=='国内報道・発表' or bool(re.search(r'日本|\\bJapan(?:ese)?\\b', row.get('original',row['title']),re.I))
+    return (0 if domestic else 1, list(CHECKS).index(row['kind']),
+            -dt.date.fromisoformat(row['date']).toordinal())
+
+
+def choose(pool, recent, failed):
+    rows = []
+    for _ in range(8):
+        if len(rows)==4 or not pool:
+            break
+        kinds = {r['kind'] for r in rows}
+        topics = {r['topic'] for r in rows}
+        def order(r):
+            age = (TODAY-dt.date.fromisoformat(r['date'])).days
+            urgent = r['kind']=='法改正' and priority(r)[0]==0 and age<=30
+            return (age>30, r['kind'] in kinds, not urgent,
+                    min(4,recent[r['kind']]) if rows else 0,
+                    priority(r)[0], r['topic'] in topics, priority(r))
+        item = pool.pop(min(pool,key=lambda k:order(pool[k])))
+        try:
+            rows.append(localize(item))
+        except ValueError:
+            failed.add('翻訳未取得の記事は保留')
+    return sorted(rows,key=priority)
+
+
+def select(seen, recent):
+    jobs = [(t,r) for t in TOPICS for r in ('JP',*EXTRA,'US','GB','CA','AU','IN','SG','研究','論文')]
     pool, failed, rows = {}, set(), []
     with ThreadPoolExecutor(6) as executor:
         for (topic, region), batch in zip(jobs, executor.map(candidates, jobs)):
@@ -185,49 +254,31 @@ def select(seen):
                         pool[row['key']] = row
     if len(failed) == len(TOPICS) and not pool:
         failed.add('候補なし・一部未確認')
-    ordered = sorted(pool.values(), key=lambda r:r['date'], reverse=True)
-    # Prefer recent items, then vary geography and subject.
-    labels = ['研究','国内報道・発表','海外報道・発表']
-    attempts = 0
-    for age in (30, 365):
-        for label in labels+[None]*4:
-            if len(rows) == 4:
-                break
-            if label and any(r['label']==label for r in rows):
-                continue
-            choices = [r for r in ordered if r['key'] not in seen and
-                       (not label or r['label']==label) and
-                       r['date'] >= str(TODAY-dt.timedelta(days=age))]
-            choices.sort(key=lambda r:any(x['topic']==r['topic'] for x in rows))
-            for item in choices[:2]:
-                attempts += 1
-                if attempts > 8:
-                    return rows, sorted(failed)
-                seen.add(item['key'])
-                try:
-                    rows.append(localize(item))
-                    break
-                except ValueError:
-                    failed.add('翻訳未取得の記事は保留')
-    return rows, sorted(failed)
+    return choose(pool, recent, failed), sorted(failed)
 
 
 def generate():
     history = json.loads(INDEX.read_text()) if INDEX.exists() else []
     if '--preview' not in sys.argv and any(day['date'] == str(TODAY) for day in history):
         return
-    rows, failed = select({r['key'] for day in history for r in day['rows']})
+    recent = Counter(r.get('kind') for d in history
+                     if str(TODAY-dt.timedelta(days=6)) <= d['date'] < str(TODAY)
+                     for r in d['rows'])
+    rows, failed = select({r['key'] for day in history for r in day['rows']}, recent)
     if '--preview' in sys.argv:
-        print('候補', [(r['original'],r['label'],r['topic'],r['title'],r['source']) for r in rows], failed)
+        print('候補', [(r['kind'],r['label'],r['topic'],r['title'],r['source']) for r in rows], failed)
         if not rows:
             raise RuntimeError('検索・翻訳の動作を確認できません')
         return
     lines = [f'# 福利厚生3.0 ｜ {TODAY}', f'過去1年から未掲載 {len(rows)} 件。見出し・書誌情報に基づく速報です。']
+    if rows:
+        lines.extend(['## 制度改定で最初に確認すること', rows[0]['tip']])
+    lines.append('分類は見出しからの推定です。法改正の確定状況は必ず原文で確認してください。')
     if failed:
         lines.append('取得失敗：'+'、'.join(failed))
     for row in rows:
         title = re.sub(r'([\\`*<>_\[\]#@])', r'\\\1', row['title'])
-        lines.extend([f"## {row['label']} ｜ {row['topic']} ｜ {row['date']}",
+        lines.extend([f"## {row['kind']} ｜ {row['label']} ｜ {row['topic']} ｜ {row['date']}",
                       title, '出典：'+row['source'], '<'+row['link']+'>', '**検討案** '+row['tip']])
     lines.extend(['## 制度設計の問い', '利用しにくい層は誰か。離職回避などの便益が制度費と運用費を上回るには何人に届く必要があるか。',
                   '発表は効果の証明ではありません。研究は対象者、比較群、観察期間を原文で確認してください。'])
@@ -246,7 +297,9 @@ def notify():
     if FILE.exists():
         day = json.loads(INDEX.read_text())[0]
         lines = [f"**福利厚生3.0 ｜ {TODAY}** 未掲載 {len(day['rows'])}件"]
-        lines += [f"・{r['label']}／{r['topic']}　{r['title'][:145]}\n　出典：{r.get('source','過去の日報参照')[:85]}（{r['date']}）" for r in day['rows']]
+        lines += [f"・{r.get('kind','参考')}／{r['label']}／{r['topic']}　{r['title'][:145]}\n　出典：{r.get('source','過去の日報参照')[:85]}（{r['date']}）" for r in day['rows']]
+        if day['rows']:
+            lines.append('改定の確認点：'+day['rows'][0]['tip'])
         if day['failed']:
             lines.append('取得失敗：'+'、'.join(day['failed']))
         lines.append('日報と検討案 '+base+FILE.name)

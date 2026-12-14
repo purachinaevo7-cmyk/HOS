@@ -20,7 +20,7 @@ END = MONDAY - dt.timedelta(days=1)
 PNG = OUT / f'{START}.png'
 REPORT = OUT / f'{START}.md'
 
-from watch import TOPICS
+from watch import TOPICS, CHECKS, priority
 
 
 def angle(row):
@@ -77,6 +77,8 @@ def generate():
     days = [d for d in json.loads((ROOT/'archive.json').read_text())
             if str(START) <= d['date'] <= str(END)]
     rows = {r['key']:r for d in days for r in d['rows'] if r['topic'] in TOPICS and r.get('source')}
+    counts = Counter(r.get('kind') for r in rows.values())
+    ranked = sorted((r for r in rows.values() if r.get('kind') in CHECKS), key=priority)
     topics = Counter(angle(r)[0] for r in rows.values())
     period = f'{START} 〜 {END}'
     stats = f'日報 {len(days)}/7日分　掲載 {len(rows)}件'
@@ -85,7 +87,11 @@ def generate():
              '取得失敗のあった日報は'+str(sum(bool(d['failed']) for d in days))+'日分です。',
              f'![週報イラスト]({PNG.name})', '## 今週のポイント',
              '掲載数は日報内の集計です。会話と改善案は編集上の提案です。']
-    for topic, count in topics.most_common():
+    lines.append(' ｜ '.join(f'{k} {counts[k]}件' for k in CHECKS))
+    if ranked:
+        lines.extend(['## 制度改定で優先して確認すること', ranked[0]['title'], ranked[0]['tip']])
+    for topic in dict.fromkeys([r['topic'] for r in ranked]+list(topics)):
+        count = topics[topic]
         matches = [r for r in rows.values() if angle(r)[0] == topic]
         panel = angle(matches[0])
         if len(panels) < 3:
@@ -93,7 +99,7 @@ def generate():
         lines.extend([f'### {topic}（{count}件）', panel[1]+'　'+panel[2]])
         for r in matches:
             title = re.sub(r'[<>\[\]]', '', r['title'])
-            lines.append(f"- {r['label']}・{r['date']}・出典：{r['source']} [{title}]({r['link']})")
+            lines.append(f"- {r.get('kind','参考')}・{r['label']}・{r['date']}・出典：{r['source']} [{title}]({r['link']})")
     if not panels:
         lines.append('対象期間の掲載記事はありません。')
         panels.append(('掲載記事なし','今週はデータがないの？','日報の取得状況を確認しよう。'))
