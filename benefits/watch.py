@@ -214,7 +214,7 @@ def classify(title, label):
     if re.search('諮問|部会で議論|public consultation',title,re.I):
         return '政府議論'
     if re.search('導入|改定|拡充|新設|増額|引き上げ|廃止|刷新|開始|採用|移行|変更|見直し|新設|撤廃|launch|introduc|expand|adopt|rolls out|increases|switches',title,re.I):
-        if not re.search('販売開始|提供開始|キャンペーン|セミナー|募集開始|サービス開始|受賞|提供を開始',title):
+        if not re.search('導入すべき|導入する意義|導入のメリット|導入方法|導入のポイント|とは？|販売開始|提供開始|キャンペーン|セミナー|募集開始|サービス開始|受賞|提供を開始',title):
             return '企業事例'
 
 
