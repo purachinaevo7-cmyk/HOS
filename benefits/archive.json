@@ -1,5 +1,38 @@
 [
   {
+    "date": "2026-12-14",
+    "rows": [
+      {
+        "label": "日本の報道・発表",
+        "date": "2026-12-14",
+        "title": "和弁当 彩葉、1食750円の福利厚生ランチを開発 - Dellows News",
+        "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBvUmNRWVp0ZzVPZzRjRndLZ3BOMFlYRUs5cWNNOWVOaDRPdURTRFZKeEpCdUtvNDdjc0V1c2YzV2g4Y2JPbVM0?oc=5",
+        "topic": "制度全般",
+        "tip": "対象部署を絞り、導入前後の利用率と定着率を確認する。事務負担を月次で測る。",
+        "key": "和弁当彩葉1食750円の福利厚生ランチを開発"
+      },
+      {
+        "label": "海外の報道・発表",
+        "date": "2026-12-07",
+        "title": "Asure Software Earns 10 G2 Winter 2027 Badges for Employee Benefits - Yahoo Finance",
+        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQUl93azFzVkFoeFN0MHgtaHJLT19CNkRFYVdFb2RZanpnVHpvUzk1N0lKdjNhVEQyOXNfNWpjLXI5UFFMaXMweEQzVm9DSTJFdFF6X0hZejJQdGV0NmhNT0NIdndfLVJpekkwTWRaX0tCekkwZzUzRGk3T1hHOVlpOTVheHBfWEFNVlFXX3oxRF84OEQxamc?oc=5",
+        "topic": "制度全般",
+        "tip": "対象部署を絞り、導入前後の利用率と定着率を確認する。事務負担を月次で測る。",
+        "key": "asuresoftwareearns10g2winter2027badgesforemployeebenefits"
+      },
+      {
+        "label": "海外を含む研究",
+        "date": "2026-12-01",
+        "title": "Perspectives on Gender Equity: A National Survey of Pediatric Hospital Medicine Division Leaders. — Hosp Pediatr",
+        "link": "https://europepmc.org/article/MED/42860254",
+        "topic": "制度全般",
+        "tip": "対象部署を絞り、導入前後の利用率と定着率を確認する。事務負担を月次で測る。",
+        "key": "perspectivesongenderequityanationalsurveyofpediatrichospitalmedicinedivisionleaders"
+      }
+    ],
+    "failed": []
+  },
+  {
     "date": "2026-12-13",
     "rows": [
       {
