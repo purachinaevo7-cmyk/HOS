@@ -1,5 +1,64 @@
 [
   {
+    "date": "2026-12-16",
+    "rows": [
+      {
+        "kind": "企業事例",
+        "key": "オカムラのワークプレイスダイニングにボンディッシュのキッチンレス社食を導入",
+        "date": "2026-12-10",
+        "title": "オカムラの“ワークプレイスダイニング”にボンディッシュの「キッチンレス社食」を導入",
+        "source": "報道・発表元（PR TIMES）",
+        "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA0dU9YZ1VGSEZDSF9xaGgxSTVnV0dJRmY4dDIzd0RMMUIxZHNjdnR5X0x3THktV2VZVl9uYVJqSi11VnphT1c5b0dlU19Sa01LS3FVNjdJTVlSNUE4bHhOczd4LXBXcldEZkE?oc=5",
+        "topic": "食事補助・社員食堂",
+        "label": "国内報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 勤務帯ごとの利用率と自己負担を比べよう。",
+        "original": "オカムラの“ワークプレイスダイニング”にボンディッシュの「キッチンレス社食」を導入"
+      },
+      {
+        "kind": "企業事例",
+        "key": "病気やケガ家族の介護でも働き続けたいを支える社員の所得を長期補償するgltd制度を導入",
+        "date": "2026-11-26",
+        "title": "病気やケガ、家族の介護でも「働き続けたい」を支える。社員の所得を長期補償するGLTD制度を導入",
+        "source": "繊研新聞",
+        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPZkZ3QXlZTGhfV29odDdjaUprWUdWUDA3M3c5cnVPMUhWT04zSjlvX3QwcDRoN3RLRUVRSEEwNll1WnpzaFNwdWRnbmNZRV90aEdmSnFUUmNvNWhxYjhLSE1JQzdPQlhxell3czJ2UXMzSXFzNnU2dDhhcjl1U2d4TWZ2QU9HYmhTcmU4aUxzc1Q5Q2RKZFZvNzVidEd4SjJjMElYc0dqaGxSSHd2TGc?oc=5",
+        "topic": "保障",
+        "label": "国内報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 保障が始まる日と給付期間を確認しよう。",
+        "original": "病気やケガ、家族の介護でも「働き続けたい」を支える。社員の所得を長期補償するGLTD制度を導入"
+      },
+      {
+        "kind": "統計",
+        "key": "確定給付企業年金国内債の配分比率12年ぶり増日経ri調査",
+        "date": "2026-12-06",
+        "title": "確定給付企業年金、国内債の配分比率12年ぶり増 日経・R&I調査",
+        "source": "日本経済新聞",
+        "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBVSm5GTDhmQ2ZtUlZxeE4xUDBWNmZhZHU3TGQwRGNvSFNjQkQtemNqdUdJREh2THhRd0RPUC1iRTdmN2JPNFdRUXdGZVVEdmt0NGtDcEliNjRoWk9MQTNuSnJtSXdxTXJiZ3pkQg?oc=5",
+        "topic": "退職金制度",
+        "label": "国内報道・発表",
+        "tip": "調査年、企業規模、業種、母数を確認し、同規模の企業と比べる。 退職時の選択肢と手続き期限を整理しよう。",
+        "original": "確定給付企業年金、国内債の配分比率12年ぶり増 日経・R&I調査"
+      },
+      {
+        "kind": "政府議論",
+        "key": "torewardhardworkvpshouldembracederegulatorydol401kproposal",
+        "date": "2026-12-10",
+        "title": "厳しい仕事を報酬するために、VPはDOL 401(k)の解散提案を採用するべきです。",
+        "source": "報道・発表元（Competitive Enterprise Institute）",
+        "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNN2FMQUpobjRGR290eW5WSUZCVDBpeFJZZjQ3Sk9iSFVVZVBKOERNbWZrNy1GWjNtSFAyWktoZ0UxVTVlbUVtMnUxcnBLNXZIaWdhNzVEbnR0b2tKd1pJaE44Qm9GS2o3WUttejBrNVZtQXRrd282ZUx1b0VDdmhrb3JwaE1MZFVwQTJaOGUwMTBuTFlC?oc=5",
+        "topic": "退職金制度",
+        "label": "海外報道・発表",
+        "tip": "決定前の論点として扱い、次の審議日と変更案の影響範囲を追う。 退職時の選択肢と手続き期限を整理しよう。",
+        "original": "To reward hard work, VP should embrace deregulatory DOL 401(k) proposal"
+      }
+    ],
+    "failed": [
+      "カフェテリアプランの一部",
+      "保障の一部",
+      "退職金制度の一部",
+      "食事補助・社員食堂の一部"
+    ]
+  },
+  {
     "date": "2026-12-14",
     "rows": [
       {
