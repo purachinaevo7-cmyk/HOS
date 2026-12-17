@@ -1,5 +1,64 @@
 [
   {
+    "date": "2026-12-17",
+    "rows": [
+      {
+        "kind": "企業事例",
+        "key": "freee人事労務と企業年金dxシステムはぐoneのapi連携を開始",
+        "date": "2026-12-07",
+        "title": "freee人事労務と企業年金DXシステム「はぐONE」のAPI連携を開始",
+        "source": "報道・発表元（Digital PR Platform）",
+        "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTFByWGdUbnQ3bjFJcUlOUUtWcEUzaTRrSmlmZnJBU1M0WDE3blpSNmxaaTJucEpuWWxyQzJBZHNFWmFZV0U?oc=5",
+        "topic": "退職金制度",
+        "label": "国内報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 退職時の選択肢と手続き期限を整理しよう。",
+        "original": "freee人事労務と企業年金DXシステム「はぐONE」のAPI連携を開始"
+      },
+      {
+        "kind": "企業事例",
+        "key": "ズームアップ倉庫業企業年金基金給付利率の引き上げを実施",
+        "date": "2026-11-20",
+        "title": "ズームアップ 倉庫業企業年金基金 給付利率の引き上げを実施",
+        "source": "カーゴニュースオンライン",
+        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBEdGFMMVFlQTVnZEt1eTNNcUVGa0cxQmwwcGR6UURnSDdKTHcyWTlDOElMR2lMOW1XUVk1LWJ0eTd1aGdlZkp1R0hObXNtRzJQb0NVLWt4cGs0QU0wNjhB?oc=5",
+        "topic": "退職金制度",
+        "label": "国内報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 退職時の選択肢と手続き期限を整理しよう。",
+        "original": "ズームアップ 倉庫業企業年金基金 給付利率の引き上げを実施"
+      },
+      {
+        "kind": "企業事例",
+        "key": "capitalizeexpandsrolloversolutionsfor401krecordkeepers",
+        "date": "2026-12-11",
+        "title": "キャピタリズムは401(k)レコードメーカーのためのロールオーバーソリューションを拡大",
+        "source": "報道・発表元（401k Specialist）",
+        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPUnVtS0k0YU5SUEFjQlViNEdneXE5ZWlCTzZFOHJER2FrRm5YMUpHUEdwaklGNHNTQ1dGSFVDOXJKVkpkYnVGaGJpUlRsdFBqSXppYzN3M19qTU1Rb2hHaXZ1dXgwZHV3RlVQOHpGOUN5M2xkMTV5SWc2a1pCYVJ1WklSQlZQRVd2eGlCbjRiME5rUFp1LXc?oc=5",
+        "topic": "退職金制度",
+        "label": "海外報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 退職時の選択肢と手続き期限を整理しよう。",
+        "original": "Capitalize Expands Rollover Solutions for 401(k) Recordkeepers"
+      },
+      {
+        "kind": "学術研究",
+        "key": "outofpocketcostsofhospiceinemployersponsoredhealthinsuranceplans",
+        "date": "2026-12-16",
+        "title": "雇用主が支援する医療保険プランにおけるホスピスの外部費用",
+        "source": "研究掲載誌（JAMA Network Open）",
+        "link": "https://doi.org/10.1001/jamanetworkopen.2026.49477",
+        "topic": "保障",
+        "label": "研究",
+        "tip": "対象集団、比較群、効果量を原文で確認し、日本の職場に当てはまるか検討する。 保障が始まる日と給付期間を確認しよう。",
+        "original": "Out-of-Pocket Costs of Hospice in Employer-Sponsored Health Insurance Plans"
+      }
+    ],
+    "failed": [
+      "カフェテリアプランの一部",
+      "保障の一部",
+      "退職金制度の一部",
+      "食事補助・社員食堂の一部"
+    ]
+  },
+  {
     "date": "2026-12-16",
     "rows": [
       {
