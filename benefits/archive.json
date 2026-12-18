@@ -1,5 +1,62 @@
 [
   {
+    "date": "2026-12-18",
+    "rows": [
+      {
+        "kind": "法改正",
+        "key": "2026年施行の法改正から考える企業型dcの設計ポイント",
+        "date": "2026-03-26",
+        "title": "2026年施行の法改正から考える企業型DCの設計ポイント",
+        "source": "日本の人事部",
+        "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE40anpTdXVPYlJ2aEN3X3dYbkZtRTYtN2tNbDRfY0NUSDJhOHl5c2Z6ZHdfNTNPUUx3T0Z2U0FUamVyUFNFSjIyVk1rWG41WUVZVS1qc1o0QjFpX1U?oc=5",
+        "topic": "退職金制度",
+        "label": "国内報道・発表",
+        "tip": "法令原文で公布日・施行日・経過措置を確認し、規程と給与計算への影響を洗い出す。 退職時の選択肢と手続き期限を整理しよう。",
+        "original": "2026年施行の法改正から考える企業型DCの設計ポイント"
+      },
+      {
+        "kind": "企業事例",
+        "key": "オリックス企業年金の導入を促進金融機関税理士法人との提携を拡大",
+        "date": "2026-12-17",
+        "title": "【オリックス】企業年金の導入を促進、金融機関・税理士法人との提携を拡大",
+        "source": "報道・発表元（Digital PR Platform）",
+        "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE4tREU5RDFWNW9KUHpIbVdQZ0pYekhqVVJTd1ZfNk5RTG12akkxRGFILTJRMlVFYnY0MVExdjJpUmNuQms?oc=5",
+        "topic": "退職金制度",
+        "label": "国内報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 退職時の選択肢と手続き期限を整理しよう。",
+        "original": "【オリックス】企業年金の導入を促進、金融機関・税理士法人との提携を拡大"
+      },
+      {
+        "kind": "統計",
+        "key": "10月30日放送潜入調査ウワサの社員食堂",
+        "date": "2026-10-30",
+        "title": "10月30日放送「潜入調査！ウワサの社員食堂」",
+        "source": "YBS山梨放送",
+        "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5VWWZRM1RxRy1ycFB4LTM2LXdwM0ZfX1hEcEVIdzBZYXRxRDA2YzI3QnFhU05SNjFKSTFuTl9iWDFjVElfQ0ZwSktueGlwa0g5MHNib21oSm4?oc=5",
+        "topic": "食事補助・社員食堂",
+        "label": "国内報道・発表",
+        "tip": "調査年、企業規模、業種、母数を確認し、同規模の企業と比べる。 勤務帯ごとの利用率と自己負担を比べよう。",
+        "original": "10月30日放送「潜入調査！ウワサの社員食堂」"
+      },
+      {
+        "kind": "企業事例",
+        "key": "atrapplaudsfinaldolruleexpanding401ksaversaccesstoalternativeassets",
+        "date": "2026-12-09",
+        "title": "ATRは最終DOLルールを承認し、401(k)の節約者の代替資産へのアクセスを拡大",
+        "source": "報道・発表元（Americans for Tax Reform）",
+        "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPTGNnUnRqdS1OTG02TUUyVkF5cnR6cDduZUMtY0Z2UkFHd04xT1JjRlJDQmlZQUk4VTVuV1BGM24tTWRiVHZtd0VicXFtdk02RUVBd3QyWWZoOU1qMTR4X2N4YklhMTEyVTdWXzVNT1plaW1zOEVyeHRJZmUzRFZRZG9LREMzMUtsS1d1MDdlU2s5Y1BGb1A3WHhNMA?oc=5",
+        "topic": "退職金制度",
+        "label": "海外報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 退職時の選択肢と手続き期限を整理しよう。",
+        "original": "ATR Applauds Final DOL Rule Expanding 401(k) Savers’ Access to Alternative Assets"
+      }
+    ],
+    "failed": [
+      "退職金制度の一部",
+      "食事補助・社員食堂の一部"
+    ]
+  },
+  {
     "date": "2026-12-17",
     "rows": [
       {
