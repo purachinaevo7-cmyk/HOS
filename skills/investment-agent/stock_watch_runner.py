@@ -208,6 +208,126 @@ def _private_profile_runtime_notices(profile: dict, strategy: dict, *, manual_lo
     return []
 
 
+from decimal import Decimal
+from math import isfinite
+
+from earnings_assessment import POSITIVE, assess_snapshot
+from jpx_trade_date import previous_jpx_cash_session
+
+
+def review_reason(ticker, reviews, audit, day):
+    snapshot = reviews.get(ticker) or {}
+    if not isinstance(snapshot, dict):
+        return "IR未確認"
+    flags = {str(flag).upper() for flag in snapshot.get("hard_flags") or []}
+    if str(snapshot.get("dividend_status")).upper() == "LOWERED" or flags.intersection(
+        {"DIVIDEND_CUT", "DIVIDEND_SUSPENDED", "MATERIAL_IMPAIRMENT", "MAJOR_IMPAIRMENT"}
+    ):
+        return "減配・減損等を再評価"
+    if str(snapshot.get("guidance_status")).upper() == "LOWERED":
+        return "下方修正・指値再計算"
+    if audit.get(ticker) in {"IR_FETCH_OR_VALIDATION_FAILED", "OFFICIAL_SOURCE_REQUIRED"}:
+        return "IR未確認"
+    try:
+        result = assess_snapshot(ticker, snapshot, as_of=day)
+        if result.state == POSITIVE and result.report_date <= day.isoformat():
+            return ""
+    except (TypeError, ValueError, AttributeError):
+        pass
+    return "決算要確認"
+
+
+def session_high(frame, days, close):
+    rows = {stamp.date(): row for stamp, row in frame.iterrows() if stamp.date() in days}
+    if len(rows) != 20 or abs(float(rows[days[0]]["Close"]) - close) > 0.01:
+        raise ValueError("incomplete or mismatched prices")
+    highs = []
+    for row in rows.values():
+        high, last = float(row["High"]), float(row["Close"])
+        if not (isfinite(high) and 0 < last <= high):
+            raise ValueError("invalid prices")
+        highs.append(high)
+    return max(highs)
+
+
+def drawdown_label(close, high):
+    drop = (Decimal(str(high)) - Decimal(str(close))) * 100 / Decimal(str(high))
+    if drop >= 20:
+        return drop, "原因精査後に追加検討"
+    if drop >= 15:
+        return drop, "分割検討"
+    if drop >= 10:
+        return drop, "再評価"
+    return drop, ""
+
+
+def pullback_report(result, reasons, candidates):
+    import yfinance as yf
+
+    day = result.trade_date
+    days = [day]
+    for _ in range(19):
+        days.append(previous_jpx_cash_session(days[-1]))
+    prices = {str(row.code): row for row in result.prices if str(row.code).isdigit()}
+    if not prices:
+        return "20営業日高値比：国内株データ未取得"
+    symbols = [code + ".T" for code in prices]
+    data = yf.download(symbols, period="3mo", group_by="ticker", auto_adjust=False,
+                       progress=False, threads=4, timeout=8)
+    limits = {}
+    for candidate in candidates:
+        if candidate.limit_price and candidate.limit_price > 0:
+            limits.setdefault(candidate.ticker, set()).add(candidate.limit_price)
+    missing = {str(row.code) for row in result.missing if str(row.code).isdigit()}
+    events = []
+    for code, row in prices.items():
+        try:
+            if row.price_date != day or not isfinite(row.close) or row.close <= 0:
+                raise ValueError("stale quote")
+            frame = data[code + ".T"] if data.columns.nlevels > 1 else data
+            high = session_high(frame, days, row.close)
+            drop, label = drawdown_label(row.close, high)
+        except (KeyError, TypeError, ValueError, AttributeError, IndexError):
+            missing.add(code)
+            if code in limits:
+                events.append((True, False, 0, f"{code} {row.name} 高値比未取得・保留 {reasons.get(code) or '価格要確認'}"))
+            continue
+        targets = sorted(limits.get(code, ()))
+        reached = any(row.close <= limit for limit in targets)
+        reason = reasons.get(code, "IR未確認")
+        if not label and not reached and code not in limits:
+            continue
+        status = "保留・" + reason if reason else label or ("登録水準到達・再評価" if reached else "価格待ち")
+        target = " 登録指値" + "/".join(f"{p:g}" for p in targets) if targets else ""
+        if targets:
+            target += f"（100株 {targets[0]*100:,.0f}円〜）"
+        if reached:
+            target += " 到達"
+        line = f"{code} {row.name} 終値{row.close:g} 高値{high:g}（−{drop:.2f}%）{status}{target}"
+        events.append((not reached, code not in limits, -drop, line))
+    lines = [f"【20営業日高値比・手動確認】{day:%m/%d} 掲載候補{len(events)}件｜未取得{len(missing)}件",
+             "−10%再評価／−15%分割／−20%原因精査。配分目安30・30・40%。発注可否は口座判定優先"]
+    if missing:
+        lines.append("要確認 " + " ".join(sorted(missing)))
+    lines.extend(event[-1] for event in sorted(events)[:15])
+    if len(events) > 15:
+        lines.append(f"ほか{len(events)-15}件（登録水準到達を優先表示）")
+    lines.append("約定・残枠を確認。寄りと安値更新中は待機。追い買いせず当日指値は1日1件まで")
+    return "\n".join(lines)
+
+
+
+def _discord_parts(report):
+    while len(report) > 1900:
+        cut = report.rfind("\n", 1, 1901)
+        if cut < 1:
+            cut = 1900
+        yield report[:cut]
+        report = report[cut:].lstrip("\n")
+    if report:
+        yield report
+
+
 def _install_household_runtime(profile: dict, dividends, simulation, earnings_ir_audit=()) -> None:
     base_strategy_watchlist = v3.strategy_watchlist
     base_evaluate_strategy = v3.evaluate_strategy
@@ -265,6 +385,7 @@ def _install_household_runtime(profile: dict, dividends, simulation, earnings_ir
         processed = _postprocess_execution_reconciliation(processed, strategy)
         return apply_household_funding_gates(processed, strategy, env=env)
 
+    reasons = {}
     latest_logic_candidates = []
 
     def render_with_private_context(universe, policy, strategy, result, mode, data_dir):
@@ -284,7 +405,25 @@ def _install_household_runtime(profile: dict, dividends, simulation, earnings_ir
             )
         else:
             latest_logic_candidates = []
-        return base_render_v3(universe, apply_private_policy(policy, profile), strategy, result, mode, data_dir)
+        reasons.clear()
+        for quote in result.prices:
+            code = str(quote.code)
+            if code.isdigit():
+                try:
+                    reasons[code] = review_reason(code, earnings_book.get("reviews", {}), ir_status_by_ticker, result.trade_date)
+                except Exception:
+                    reasons[code] = "IR未確認"
+        latest_logic_candidates = [
+            replace(row, status="REVIEW_REQUIRED", blocks=list(row.blocks or []) + ["EARNINGS_REVIEW_REQUIRED"])
+            if row.status in {"BUY_CONSIDER", "CONDITIONAL_CONSIDER"} and reasons.get(row.ticker)
+            else row for row in latest_logic_candidates
+        ]
+        report = base_render_v3(universe, apply_private_policy(policy, profile), strategy, result, mode, data_dir)
+        try:
+            panel = pullback_report(result, reasons, latest_logic_candidates)
+        except Exception:
+            panel = "20営業日高値比：データ未取得・要確認"
+        return report + "\n" + panel
 
     def progress_lines_with_confirmed_partial(policy, strategy, signals):
         lines = base_progress_lines(policy, strategy, signals)
@@ -328,6 +467,12 @@ def _install_household_runtime(profile: dict, dividends, simulation, earnings_ir
         return lines
 
     def render_discord_with_private_labels(**kwargs):
+        kwargs["signals"] = [
+            replace(signal, actionability="DRAFT", status="BLOCKED_AT_LIMIT", purchase_flag="REVIEW_REQUIRED",
+                    blocks=sorted(set(list(signal.blocks or []) + ["EARNINGS_REVIEW_REQUIRED"])))
+            if getattr(signal, "actionability", "") == "READY" and reasons.get(str(signal.ticker))
+            else signal for signal in kwargs.get("signals", [])
+        ]
         current_state = build_private_notification_state(kwargs.get("strategy", {}), kwargs.get("signals", []), dividends, replacement_verdicts)
         # This is retained only in process memory. Persisting notification state
         # is an operator-selected private-store concern, never a git/Actions
@@ -411,7 +556,9 @@ def run(mode: str, force: bool = False) -> int:
     report = v3.run(mode=mode, trade_date=trade_date)
     delivered = False
     try:
-        DiscordNotifier().notify(report)
+        notifier = DiscordNotifier()
+        for part in _discord_parts(report):
+            notifier.notify(part)
         delivered = True
     except Exception:
         # Do not include exception bodies: a provider can reflect request context.
