@@ -1,5 +1,61 @@
 [
   {
+    "date": "2026-12-19",
+    "rows": [
+      {
+        "kind": "統計",
+        "key": "社員食堂のキャッシュレス化に関する実態調査人事総務責任者の約7割が食堂の決済運用に課題と回答最大の課題は券売機posレジの運用コストで494",
+        "date": "2026-09-30",
+        "title": "【社員食堂のキャッシュレス化に関する実態調査】人事・総務責任者の約7割が「食堂の決済運用に課題」と回答 最大の課題は「券売機・POSレジの運用コスト」で49.4%",
+        "source": "神戸新聞",
+        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9TOE80QU9odWNDRmk1YkNOTGhJOGU3Sk96dzl3a0Y0UFNIanhvai1CNzA1QWgtbk03WUtTR0VuNldUSWZ1bDVGbEItSTBjcTFuYmE5cGtBMGZpcVJUUUhzOXMtbFdlbm9lOTJLNkx1T2g?oc=5",
+        "topic": "食事補助・社員食堂",
+        "label": "国内報道・発表",
+        "tip": "調査年、企業規模、業種、母数を確認し、同規模の企業と比べる。 勤務帯ごとの利用率と自己負担を比べよう。",
+        "original": "【社員食堂のキャッシュレス化に関する実態調査】人事・総務責任者の約7割が「食堂の決済運用に課題」と回答 最大の課題は「券売機・POSレジの運用コスト」で49.4%"
+      },
+      {
+        "kind": "企業事例",
+        "key": "blackrockplanstolaunchnewsuperfundforukdefinedbenefitpensionschemes",
+        "date": "2026-12-03",
+        "title": "ブラックロック、英国の確定給付型年金制度向けに新たな「スーパーファンド」を立ち上げる計画",
+        "source": "報道・発表元（Scottish Financial News）",
+        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOTGx6ZERKNEhucXladWFrVHNqWC1GWWJmckdwdVQ3VHZsNE9Cc01OY2tsaWpnNmZZUGRkdWJFZzcxcEZaWmppSzl2WFRoVlRCM1IzOWhaUEJoTWlheGxLWWQxelFwUG5lUUY0TXROOWxOTzZwd2lKZkVzRGIzN3FRaGJpeXJVa1BnQ3JVU1RTbERfS3piVXA1U01qNU1hM1JXNllNRnpkRzl3ZWZDSFkxeE1TUWJ3N2FsVlJuMFBRcGNYRERucUlN?oc=5",
+        "topic": "退職金制度",
+        "label": "海外報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 退職時の選択肢と手続き期限を整理しよう。",
+        "original": "BlackRock plans to launch new ‘superfund’ for UK defined benefit pension schemes"
+      },
+      {
+        "kind": "政府議論",
+        "key": "401kalternativeassetruleproposedbylabordepartment",
+        "date": "2026-03-30",
+        "title": "労働省が提案する401(k)オルタナティブ資産規則",
+        "source": "米国経済専門局ＣＮＢＣ（CNBC）",
+        "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBKMFJjSlgwM0tRUXNIVzV6T1F1N0IxYmt4bTV6ZVcwZUxzTVdjODRoX2xMZmZMWjlibjVyQlV2ektlbXVoaEdibUNfYjhvbWtjX2taWEJpQUxONXdxRld0clZ2bFI1a1kzZklHb1pYajdKN0hW0gF6QVVfeXFMTWQ1Rjd4WDVlU3c0QXB1UF9GeGJfQkF6bks0czlJUWdRZHhtSGhwUHJhQmdLSHkyU2R5NXJCZU5Va0NFclhiVGFtRFd6Uk1wS1pfU1U5WTFrQW5UZF9rczJ6WGl1bFdUV3c2M0xELTdZZlRGTHJrQ00yTGc?oc=5",
+        "topic": "退職金制度",
+        "label": "海外報道・発表",
+        "tip": "決定前の論点として扱い、次の審議日と変更案の影響範囲を追う。 退職時の選択肢と手続き期限を整理しよう。",
+        "original": "401(k) alternative asset rule proposed by Labor Department"
+      },
+      {
+        "kind": "学術研究",
+        "key": "analysisofdeterminantfactorsintheprovisionofgrouphealthinsurancebyemployersinthecontextofnationalhealthinsuranceimplementationinindonesia",
+        "date": "2026-10-30",
+        "title": "インドネシアにおける国民健康保険制度導入の文脈における、雇用主による団体健康保険の提供における決定要因の分析",
+        "source": "研究掲載誌（JURNAL KESMAS DAN GIZI (JKG)）",
+        "link": "https://doi.org/10.35451/jkg.v9i1.3757",
+        "topic": "保障",
+        "label": "研究",
+        "tip": "対象集団、比較群、効果量を原文で確認し、日本の職場に当てはまるか検討する。 保障が始まる日と給付期間を確認しよう。",
+        "original": "Analysis of Determinant Factors in the Provision of Group Health Insurance by Employers in the Context of National Health Insurance Implementation in Indonesia"
+      }
+    ],
+    "failed": [
+      "カフェテリアプランの一部"
+    ]
+  },
+  {
     "date": "2026-12-18",
     "rows": [
       {
