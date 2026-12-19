@@ -95,6 +95,8 @@ jobs:
           restore-keys: stock-watch-diagnostic-
 
       - name: Run Stock Watch V3
+        env:
+          HOS_JPX_PLAN_2027: ${{ secrets.HOS_JPX_PLAN_2027 }}
         shell: bash
         run: |
           mkdir -p logs outputs
