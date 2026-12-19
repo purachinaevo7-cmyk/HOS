@@ -317,6 +317,58 @@ def pullback_report(result, reasons, candidates):
 
 
 
+def _private_watch_plan(result, reviews, reasons):
+    """Read optional notification-only settings. Never log the payload."""
+    raw = os.getenv("HOS_JPX_PLAN_2027", "").strip()
+    if not raw:
+        return {}, ""
+    plan = json.loads(raw)
+    day = result.trade_date
+    year = plan["year"]
+    periods, sectors = plan["periods"], plan["sectors"]
+    if (len(periods) != 6 or sum(periods) != 100 or sum(sectors.values()) != 100
+            or any(type(x) is not int or x < 0 for x in periods + list(sectors.values()))
+            or len(plan["rows"]) != 12 or year != 2027):
+        raise ValueError("invalid plan")
+    if day.year > year:
+        raise ValueError("expired plan")
+    k = (day.month - 1) // 2 if day.year == year else 0
+    lines = [f"【{year}年 監視計画】{day:%m/%d}｜{plan['asof']}基準・発注保留",
+             f"{2*k+1}〜{2*k+2}月の上限目安 {periods[k]}%｜年初から2か月ごと " +
+             "/".join(map(str, periods)) + "%（未使用分繰越可）",
+             "配分上限目安 " + " ".join(f"{name}{value}%" for name, value in sectors.items()),
+             plan["note"], "約定・残枠は要確認。初回/2回目/深押し 30/30/40%。距離は初回・再検討水準比。"]
+    quotes = {str(q.code): q for q in result.prices if q.price_date == day}
+    holds = {}
+    for code, name, targets, pe in plan["rows"]:
+        if (not code.isdigit() or code in holds or len(targets) not in (0, 1, 3)
+                or any(type(p) is not int or p <= 0 for p in targets)):
+            raise ValueError("invalid row")
+        quote = quotes.get(code)
+        price = quote.close if quote else None
+        valid = price and isfinite(price) and price > 0
+        row = f"{code} {name} " + (f"終値{price:g}" if valid else "終値未取得")
+        reason = reasons.get(code) or ""
+        report_date = (reviews.get(code) or {}).get("report_date")
+        if targets and report_date and str(report_date) > plan["asof"]:
+            reason = reason or "新決算・再計算待ち"
+            row += " 旧水準無効"
+        elif targets:
+            row += (" 参考指値" if len(targets) == 3 else " 再検討のみ") + "/".join(map(str, targets))
+            if pe:
+                row += f" PER上限{pe:g}倍"
+            if valid:
+                row += f" {100*(price/targets[0]-1):+.1f}%"
+                if price <= targets[0]:
+                    row += " 到達"
+            row += f" 100株{targets[0]*100:,}円"
+        else:
+            row += " 評価見直し待ち"
+        holds[code] = reason or "約定・残枠要確認"
+        lines.append(row + (" 保留・" + reason if reason else ""))
+    return holds, "\n".join(lines)
+
+
 def _discord_parts(report):
     while len(report) > 1900:
         cut = report.rfind("\n", 1, 1901)
@@ -413,17 +465,25 @@ def _install_household_runtime(profile: dict, dividends, simulation, earnings_ir
                     reasons[code] = review_reason(code, earnings_book.get("reviews", {}), ir_status_by_ticker, result.trade_date)
                 except Exception:
                     reasons[code] = "IR未確認"
+        try:
+            holds, plan_text = _private_watch_plan(result, earnings_book.get("reviews", {}), reasons)
+        except Exception:
+            holds = {code: "設定要確認" for code in reasons}
+            plan_text = "監視計画の形式・期限を確認。国内株の判断保留"
+        reasons.update(holds)
         latest_logic_candidates = [
             replace(row, status="REVIEW_REQUIRED", blocks=list(row.blocks or []) + ["EARNINGS_REVIEW_REQUIRED"])
             if row.status in {"BUY_CONSIDER", "CONDITIONAL_CONSIDER"} and reasons.get(row.ticker)
-            else row for row in latest_logic_candidates
+            else row for row in latest_logic_candidates if row.ticker not in holds
         ]
         report = base_render_v3(universe, apply_private_policy(policy, profile), strategy, result, mode, data_dir)
         try:
             panel = pullback_report(result, reasons, latest_logic_candidates)
         except Exception:
             panel = "20営業日高値比：データ未取得・要確認"
-        return report + "\n" + panel
+        if plan_text:
+            report = "【既存口座計画】重複銘柄の旧指値は使用不可。監視計画を優先\n" + report
+        return "\n".join(filter(None, [plan_text, report, panel]))
 
     def progress_lines_with_confirmed_partial(policy, strategy, signals):
         lines = base_progress_lines(policy, strategy, signals)
