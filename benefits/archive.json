@@ -1,5 +1,62 @@
 [
   {
+    "date": "2026-12-20",
+    "rows": [
+      {
+        "kind": "企業事例",
+        "key": "個人保険があっても団体保険加入を要求公正取引委員会カカオティマップの同意の決定手続き開始",
+        "date": "2026-11-16",
+        "title": "個人保険があっても団体保険加入を要求…公正取引委員会、カカオ・ティマップの同意の決定手続き開始",
+        "source": "亜州日報",
+        "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE52WXZDTUswVzVvemd6clEwUl8xWE42R2o5a3JaTWlQU2h3ZlV4dVk3NnN4cEczY1FJNlRVWnYtUUtIenF5RE8tcWotMjd1U0hXQ2RhQVJ4WksteXE0?oc=5",
+        "topic": "保障",
+        "label": "国内報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 保障が始まる日と給付期間を確認しよう。",
+        "original": "個人保険があっても団体保険加入を要求…公正取引委員会、カカオ・ティマップの同意の決定手続き開始"
+      },
+      {
+        "kind": "統計",
+        "key": "企業年金の資産運用国内債券へ回帰が始まる今後の配分で純増比率が過去最大にｊｐモルガンａｍ調査",
+        "date": "2026-09-08",
+        "title": "企業年金の資産運用、「国内債券へ回帰」が始まる＝今後の配分で、純増比率が過去最大に－ＪＰモルガンＡＭ調査",
+        "source": "時事フィナンシャルソリューションズ",
+        "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9ENllqbXNDTmdjVXhDTVdqMS1UMFZDeGNiNmZNZzl1eW44TFZHSlNPa0Z6Wmtqa3E2Z3gtc3BmXzRsNTBIMC1PT3hkSTQ0QkJFS2RpdHBoSU1jdTJSMDFFZGtLeGFtSFNSWkluZ1hzWHdGT1pFbWc?oc=5",
+        "topic": "退職金制度",
+        "label": "国内報道・発表",
+        "tip": "調査年、企業規模、業種、母数を確認し、同規模の企業と比べる。 退職時の選択肢と手続き期限を整理しよう。",
+        "original": "企業年金の資産運用、「国内債券へ回帰」が始まる＝今後の配分で、純増比率が過去最大に－ＪＰモルガンＡＭ調査"
+      },
+      {
+        "kind": "学術研究",
+        "key": "proposingagrandbargainformoreaffordableemployersponsoredinsurance",
+        "date": "2026-09-17",
+        "title": "雇用主が支援するより有利な保険のためのグランドバーガインを提案",
+        "source": "研究掲載誌（JAMA Health Forum）",
+        "link": "https://doi.org/10.1001/jamahealthforum.2026.4359",
+        "topic": "保障",
+        "label": "研究",
+        "tip": "対象集団、比較群、効果量を原文で確認し、日本の職場に当てはまるか検討する。 保障が始まる日と給付期間を確認しよう。",
+        "original": "Proposing a Grand Bargain for More Affordable Employer-Sponsored Insurance"
+      },
+      {
+        "kind": "学術研究",
+        "key": "ananalysisoffoodwasteinasubsidizedemployeemealprogramatasrilankansecondarycarehospital",
+        "date": "2026-03-24",
+        "title": "スリランカ中間介護病院で補助された従業員の食事プログラムにおける食品廃棄物の分析",
+        "source": "研究掲載誌（Sri Lankan Journal of Medical Administration）",
+        "link": "https://doi.org/10.4038/sljma.v26i2.5576",
+        "topic": "食事補助・社員食堂",
+        "label": "研究",
+        "tip": "対象集団、比較群、効果量を原文で確認し、日本の職場に当てはまるか検討する。 勤務帯ごとの利用率と自己負担を比べよう。",
+        "original": "An Analysis of Food Waste in a Subsidized Employee Meal Program at a Sri Lankan Secondary Care Hospital"
+      }
+    ],
+    "failed": [
+      "カフェテリアプランの一部",
+      "退職金制度の一部"
+    ]
+  },
+  {
     "date": "2026-12-19",
     "rows": [
       {
