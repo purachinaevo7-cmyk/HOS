@@ -1,5 +1,62 @@
 [
   {
+    "date": "2026-12-21",
+    "rows": [
+      {
+        "kind": "企業事例",
+        "key": "nuworks設置型社食サービスgoodeliofficeの取り扱いを開始nuworks株式会社のプレスリリース",
+        "date": "2026-12-17",
+        "title": "NUWORKS、設置型社食サービス「goodeli OFFICE」の取り扱いを開始 | NUWORKS株式会社のプレスリリース",
+        "source": "報道・発表元（PR TIMES）",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBHbDZRM3dCLWR0YWVlRzlMdjdPNC1WTEJiVzJpZmRRYmFYbVI3ZVhTYlhCd0NQakVfNlluX24xVmdmbm1yR1l0dHIwd2c1NGo1MjRSS3JXQUM3djdWSGY3MDI4dFhfVllHaUlF?oc=5",
+        "topic": "食事補助・社員食堂",
+        "label": "国内報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 勤務帯ごとの利用率と自己負担を比べよう。",
+        "original": "NUWORKS、設置型社食サービス「goodeli OFFICE」の取り扱いを開始 | NUWORKS株式会社のプレスリリース"
+      },
+      {
+        "kind": "企業事例",
+        "key": "さいたま発和弁当彩葉毎日のお昼が楽しみに1食750円の福利厚生ランチを開発トライアル導入企業を募集",
+        "date": "2026-12-14",
+        "title": "さいたま発【和弁当 彩葉】毎日のお昼が楽しみに。1食750円の「福利厚生ランチ」を開発、トライアル導入企業を募集",
+        "source": "報道・発表元（PR TIMES）",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE94al8ySTRTZ3hONDNvbGZUNmJ1akxQdHhCWHBXQzhac2Y2cFZSd0NNdTVIWHk1SmR2dmlrT05MZnJDYTZsaUNLTlhpQWhjeGpobHB1QzNvMS1pV3BET2xxRXhlX2ppTUhidS0w?oc=5",
+        "topic": "食事補助・社員食堂",
+        "label": "国内報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 勤務帯ごとの利用率と自己負担を比べよう。",
+        "original": "さいたま発【和弁当 彩葉】毎日のお昼が楽しみに。1食750円の「福利厚生ランチ」を開発、トライアル導入企業を募集"
+      },
+      {
+        "kind": "統計",
+        "key": "企業型ｄｃ４割が自分の運用内容を把握せず活用しきれていない状況が浮き彫りに野村アセットが意識調査",
+        "date": "2026-06-25",
+        "title": "企業型ＤＣ、４割が自分の運用内容を把握せず＝「活用しきれていない」状況が浮き彫りに－野村アセットが意識調査",
+        "source": "時事フィナンシャルソリューションズ",
+        "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9UdmljRXl1MHZocXJiTEhlMlhKVVRSTWFwQUYyeWV5anlMMElObkRmWC1vdUwtMUNVbzNvaHlOenZRVWNXdGxHbTZXMXF6Vzlqdjh2QVFCdERWeHczYU5CeUM5anFOUTdpQm9mSktrX1FGdmNzdlE?oc=5",
+        "topic": "退職金制度",
+        "label": "国内報道・発表",
+        "tip": "調査年、企業規模、業種、母数を確認し、同規模の企業と比べる。 退職時の選択肢と手続き期限を整理しよう。",
+        "original": "企業型ＤＣ、４割が自分の運用内容を把握せず＝「活用しきれていない」状況が浮き彫りに－野村アセットが意識調査"
+      },
+      {
+        "kind": "学術研究",
+        "key": "anewstatutorycategoryofcompulsoryinsurancecompulsorygroupinsuranceforattorneysatlaw",
+        "date": "2026-09-04",
+        "title": "義務保険の新しい法定カテゴリ:法定弁護士のための義務グループ保険",
+        "source": "研究掲載誌（Prawo Asekuracyjne）",
+        "link": "https://doi.org/10.5604/01.3001.0055.8938",
+        "topic": "保障",
+        "label": "研究",
+        "tip": "対象集団、比較群、効果量を原文で確認し、日本の職場に当てはまるか検討する。 保障が始まる日と給付期間を確認しよう。",
+        "original": "A New Statutory Category of Compulsory Insurance: Compulsory Group Insurance for Attorneys-at-Law"
+      }
+    ],
+    "failed": [
+      "カフェテリアプランの一部",
+      "食事補助・社員食堂の一部"
+    ]
+  },
+  {
     "date": "2026-12-20",
     "rows": [
       {
