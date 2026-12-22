@@ -1,5 +1,61 @@
 [
   {
+    "date": "2026-12-22",
+    "rows": [
+      {
+        "kind": "企業事例",
+        "key": "パーソルテンプスタッフ3拠点統合約1000人の新オフィスに厨房なしで温かい社食を週2日導入",
+        "date": "2026-12-21",
+        "title": "パーソルテンプスタッフ、3拠点統合・約1,000人の新オフィスに厨房なしで温かい社食を週2日導入",
+        "source": "テレビ東京（www.tv-tokyo.co.jp）",
+        "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE0zakpOVmZUUlM2WlkwSWFWaDlzdS1ITVVQaGFQVXRSZDY0cFRoS3lmZDBpRU9ScGZsYjFUb2ROWUZNVDV4WFFBbGVJZk1NRU1BdkFGb3RaUkpIbzVIbkc5WGZ2NF9oRmZENUdzMjlR?oc=5",
+        "topic": "食事補助・社員食堂",
+        "label": "国内報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 勤務帯ごとの利用率と自己負担を比べよう。",
+        "original": "パーソルテンプスタッフ、3拠点統合・約1,000人の新オフィスに厨房なしで温かい社食を週2日導入"
+      },
+      {
+        "kind": "企業事例",
+        "key": "2026年版カフェテリアプランの導入企業を紹介10社の事例から見る活用方法",
+        "date": "2026-08-20",
+        "title": "【2026年版】カフェテリアプランの導入企業を紹介！10社の事例から見る活用方法",
+        "source": "株式会社エデンレッドジャパン",
+        "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1VTmwyR2J5bFllQ2NtNTdmTU9RcVlIamhXY29LeTcyLXlocm9BUEtGZFk3RzNVZW5nb2ZKbGhQcnlYU0toZkdGM1U4eU0wMXJ2eUU3dHQ1YnRwNTQ1SGc?oc=5",
+        "topic": "カフェテリアプラン",
+        "label": "国内報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 失効率と選びにくいメニューを確認しよう。",
+        "original": "【2026年版】カフェテリアプランの導入企業を紹介！10社の事例から見る活用方法"
+      },
+      {
+        "kind": "統計",
+        "key": "みんなの保険2人以上世帯の平均保険料月約29万円保険料だけではわからない保障の過不足と団体保険の注意点",
+        "date": "2026-12-21",
+        "title": "【みんなの保険】2人以上世帯の平均保険料「月約2.9万円」保険料だけではわからない保障の過不足と「団体保険」の注意点",
+        "source": "Yahoo!ニュース",
+        "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQT2l5QmVwam5oVWFuai1qVXVleThpSEUxdjlUUjBlT2VHMkV6OGNROFU3VDg1SlRZUDRCYXMwYnQxMExoM1JEZ2U0WjVlZ0l3bURMWkFESG9sWVhEc2RMWEhTMlRYMXA5c25NRFZNRmpEOU1XZDVBNWN4V3FMSVE5ZFNsMGl2MUxzdGZ2N2ln?oc=5",
+        "topic": "保障",
+        "label": "国内報道・発表",
+        "tip": "調査年、企業規模、業種、母数を確認し、同規模の企業と比べる。 保障が始まる日と給付期間を確認しよう。",
+        "original": "【みんなの保険】2人以上世帯の平均保険料「月約2.9万円」保険料だけではわからない保障の過不足と「団体保険」の注意点"
+      },
+      {
+        "kind": "学術研究",
+        "key": "principlesofoccupationalhealthfrompeglegstopensionfunds",
+        "date": "2026-10-15",
+        "title": "職業保健の原則:ペッグ足から年金基金まで",
+        "source": "研究掲載誌（Journal of Occupational Medicine and Toxicology）",
+        "link": "https://doi.org/10.1186/s12995-026-00533-5",
+        "topic": "退職金制度",
+        "label": "研究",
+        "tip": "対象集団、比較群、効果量を原文で確認し、日本の職場に当てはまるか検討する。 退職時の選択肢と手続き期限を整理しよう。",
+        "original": "Principles of occupational health: from peg legs to pension funds"
+      }
+    ],
+    "failed": [
+      "食事補助・社員食堂の一部"
+    ]
+  },
+  {
     "date": "2026-12-21",
     "rows": [
       {
