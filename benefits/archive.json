@@ -1,5 +1,62 @@
 [
   {
+    "date": "2026-12-23",
+    "rows": [
+      {
+        "kind": "企業事例",
+        "key": "yagish株式会社kompeitoの設置型健康社食officedeyasaiの紹介パートナーにヤギバディが導入に関心のある企業をご紹介",
+        "date": "2026-12-23",
+        "title": "Yagish、株式会社KOMPEITOの設置型健康社食「OFFICE DE YASAI」の紹介パートナーに 「ヤギバディ」が導入に関心のある企業をご紹介",
+        "source": "報道・発表元（PR TIMES）",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBEZmJKNHNuMXV1WXI1dXVON3hBRHA0WFpJQU1OVlZ1UTJ0N0RQQ1VCekdZLWc4S2xYMjAzOFhTTThhSEg5UXNOQmJOcHlLdmZ6cVJrMXR0eWtSVmcxWHg5cUlXazJQZHNGTEpv?oc=5",
+        "topic": "食事補助・社員食堂",
+        "label": "国内報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 勤務帯ごとの利用率と自己負担を比べよう。",
+        "original": "Yagish、株式会社KOMPEITOの設置型健康社食「OFFICE DE YASAI」の紹介パートナーに 「ヤギバディ」が導入に関心のある企業をご紹介"
+      },
+      {
+        "kind": "企業事例",
+        "key": "物価高対策日本ナレッジスペース食事補助チケットレストランを2026年12月より約143倍へ大幅増額毎月10800円チャージで社員のランチと健康を支援",
+        "date": "2026-12-07",
+        "title": "【物価高対策】日本ナレッジスペース、食事補助「チケットレストラン」を2026年12月より約1.43倍へ大幅増額！毎月10,800円チャージで社員のランチと健康を支援",
+        "source": "報道・発表元（PR TIMES）",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBNQ0hBb1gtOHlGWlkyVVlONG5TZTIzbHNURDRzNm9xelA2S3k3ZzQ4eGtKUmdETy1xMEo0YWNyZ0I2ZC1BLWxGZzZobmRORHV5ZC1vRFBCOEZCRFltaGFzdUdHdDBqOUNPVVow?oc=5",
+        "topic": "食事補助・社員食堂",
+        "label": "国内報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 勤務帯ごとの利用率と自己負担を比べよう。",
+        "original": "【物価高対策】日本ナレッジスペース、食事補助「チケットレストラン」を2026年12月より約1.43倍へ大幅増額！毎月10,800円チャージで社員のランチと健康を支援"
+      },
+      {
+        "kind": "統計",
+        "key": "企業年金国の行動規範受け入れ2割満たずあずさ調査",
+        "date": "2026-12-22",
+        "title": "企業年金、国の行動規範受け入れ2割満たず あずさ調査",
+        "source": "日本経済新聞",
+        "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9iSWNVanZ0c1ZyTXdJcENfN0JDN0lmYjRINkV1T1Fxb0IwMkdzekM2cUt5eW9JbmR1ZEFmTHVXRGtrWFRUUm8tVEhWYXp3WFJKVUpKeGZCRTRScjVPMkN6OFFjM19ocC1Ya0lBVA?oc=5",
+        "topic": "退職金制度",
+        "label": "国内報道・発表",
+        "tip": "調査年、企業規模、業種、母数を確認し、同規模の企業と比べる。 退職時の選択肢と手続き期限を整理しよう。",
+        "original": "企業年金、国の行動規範受け入れ2割満たず あずさ調査"
+      },
+      {
+        "kind": "学術研究",
+        "key": "distributionaleffectofinsurercompetitiononpremiumsevidencefromtheemployersponsoredhealthinsurancemarket",
+        "date": "2026-08-26",
+        "title": "保険料競争の分配効果:雇用主が支援する医療保険市場からの証拠",
+        "source": "研究掲載誌（The RAND Journal of Economics）",
+        "link": "https://doi.org/10.1111/1756-2171.70065",
+        "topic": "保障",
+        "label": "研究",
+        "tip": "対象集団、比較群、効果量を原文で確認し、日本の職場に当てはまるか検討する。 保障が始まる日と給付期間を確認しよう。",
+        "original": "Distributional Effect of Insurer Competition on Premiums: Evidence From the Employer‐Sponsored Health Insurance Market"
+      }
+    ],
+    "failed": [
+      "カフェテリアプランの一部",
+      "食事補助・社員食堂の一部"
+    ]
+  },
+  {
     "date": "2026-12-22",
     "rows": [
       {
