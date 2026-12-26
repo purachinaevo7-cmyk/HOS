@@ -1,5 +1,61 @@
 [
   {
+    "date": "2026-12-26",
+    "rows": [
+      {
+        "kind": "企業事例",
+        "key": "老後資金どうなる退職金制度の見直しthe追跡",
+        "date": "2026-11-06",
+        "title": "老後資金どうなる 退職金制度の見直し【The追跡】",
+        "source": "テレ東BIZ",
+        "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9aMFRKdmZtVHFkNWIzdFY0eGFRcDVZYUUzaVduOVVTXzVIMjcxZkJWcUZZT3AyREt2dHNRcTZUMm45WGpNUUJMNElfVGVabXlRU2JVUG5qVzgxMmFuLVM2WWtn?oc=5",
+        "topic": "退職金制度",
+        "label": "国内報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 退職時の選択肢と手続き期限を整理しよう。",
+        "original": "老後資金どうなる 退職金制度の見直し【The追跡】"
+      },
+      {
+        "kind": "企業事例",
+        "key": "イーウェルの福利厚生サービスwelboxカフェテリアプランスマカフェの3サービスでsmarthrとのシステム連携を開始",
+        "date": "2026-06-23",
+        "title": "イーウェルの福利厚生サービス「WELBOX」「カフェテリアプラン」「スマカフェ」の3サービスでSmartHRとのシステム連携を開始",
+        "source": "報道・発表元（PR TIMES）",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1XbzdMNEhQVnV4c0FYZmdmZmRoOExOWDNDNzZ3QUhScXg0eWVMOV92YThWd1F6UExBRUdJVDY3ZVMtV2VqT09fUmtiQzgyRk5FVjAtcG9uek5BZ3M0SE5KbU0xSmNielhUR28w?oc=5",
+        "topic": "カフェテリアプラン",
+        "label": "国内報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 失効率と選びにくいメニューを確認しよう。",
+        "original": "イーウェルの福利厚生サービス「WELBOX」「カフェテリアプラン」「スマカフェ」の3サービスでSmartHRとのシステム連携を開始"
+      },
+      {
+        "kind": "統計",
+        "key": "導入事例snsマーケティングの株式会社ナハトが社食deliを導入渋谷高層オフィスのランチ移動ロスを解消し平均年齢26歳の次世代マーケターの健康とパフォーマンスを支援",
+        "date": "2026-03-04",
+        "title": "【導入事例】SNSマーケティングの株式会社ナハトが「社食DELI」を導入。渋谷高層オフィスの“ランチ移動ロス”を解消し、平均年齢26歳の次世代マーケターの健康とパフォーマンスを支援",
+        "source": "報道・発表元（PR TIMES）",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBKSWJ6WjZHbW42Q0tqYkJwUjNIXzAwNFRJM1VaanBtdnF4dnVnVGIxUXd0Vmo0ZjBVTlBSNThxVzdjZW9pT1ZKajRIVFJlamwyNS1QbDRUNE1zS1Azb3ppWUFMRG84aUxYdVFZ?oc=5",
+        "topic": "食事補助・社員食堂",
+        "label": "国内報道・発表",
+        "tip": "調査年、企業規模、業種、母数を確認し、同規模の企業と比べる。 勤務帯ごとの利用率と自己負担を比べよう。",
+        "original": "【導入事例】SNSマーケティングの株式会社ナハトが「社食DELI」を導入。渋谷高層オフィスの“ランチ移動ロス”を解消し、平均年齢26歳の次世代マーケターの健康とパフォーマンスを支援"
+      },
+      {
+        "kind": "学術研究",
+        "key": "employersponsoredhealthinsuranceandfinancialreportingquality",
+        "date": "2026-06-01",
+        "title": "企業が提供する医療保険と財務報告の質",
+        "source": "研究掲載誌（Accounting Horizons）",
+        "link": "https://doi.org/10.2308/horizons-2025-205",
+        "topic": "保障",
+        "label": "研究",
+        "tip": "対象集団、比較群、効果量を原文で確認し、日本の職場に当てはまるか検討する。 保障が始まる日と給付期間を確認しよう。",
+        "original": "Employer-Sponsored Health Insurance and Financial Reporting Quality"
+      }
+    ],
+    "failed": [
+      "カフェテリアプランの一部"
+    ]
+  },
+  {
     "date": "2026-12-25",
     "rows": [
       {
