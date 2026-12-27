@@ -1,5 +1,61 @@
 [
   {
+    "date": "2026-12-27",
+    "rows": [
+      {
+        "kind": "企業事例",
+        "key": "福島銀行におけるsbi損保のがん保険団体保険の導入に関する基本合意のお知らせ",
+        "date": "2026-10-27",
+        "title": "福島銀行における「SBI損保のがん保険」団体保険の導入に関する基本合意のお知らせ",
+        "source": "シブヤ経済新聞",
+        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE95NzF0V05YQXJfWVlCaDF6RTlBeC1vVW5KTTM1cGc5cVNQanBlM2hHSzY1VG1TLXZ2S0F4UXhzUXNXRHJqd0hPaEt1dDM1M2FkUk0wd1VXSGo2TzNZdm1n?oc=5",
+        "topic": "保障",
+        "label": "国内報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 保障が始まる日と給付期間を確認しよう。",
+        "original": "福島銀行における「SBI損保のがん保険」団体保険の導入に関する基本合意のお知らせ"
+      },
+      {
+        "kind": "企業事例",
+        "key": "導入事例入居企業からランチの選択肢を増やしてほしいの声池袋の大規模オフィスビルharezatowerが社食deliを導入初日150食が約45分で完売",
+        "date": "2026-10-21",
+        "title": "【導入事例】入居企業から「ランチの選択肢を増やしてほしい」の声。池袋の大規模オフィスビル「Hareza Tower」が「社食DELI」を導入、初日150食が約45分で完売",
+        "source": "報道・発表元（PR TIMES）",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB4V3pRVXdFNlI4TDV0MnJPdVRIVXgwN3F2MC04Q25xamMxSXdGV3h1cnNfQ1JZdFJGRFVQOURPaXduSl9VMVp0Z0hONmlhMzhqc1UyaVpkRzRxOE03cDlJNGo0VmZwbnlmN0Y4?oc=5",
+        "topic": "食事補助・社員食堂",
+        "label": "国内報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 勤務帯ごとの利用率と自己負担を比べよう。",
+        "original": "【導入事例】入居企業から「ランチの選択肢を増やしてほしい」の声。池袋の大規模オフィスビル「Hareza Tower」が「社食DELI」を導入、初日150食が約45分で完売"
+      },
+      {
+        "kind": "統計",
+        "key": "新レポート発行2026年度人事退職給付一体サーベイの調査結果三菱ｕｆｊ信託銀行株式会社のプレスリリース",
+        "date": "2026-12-10",
+        "title": "【新レポート発行】2026年度「人事・退職給付一体サーベイ」の調査結果 | 三菱ＵＦＪ信託銀行株式会社のプレスリリース",
+        "source": "報道・発表元（PR TIMES）",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1PdWZXNWhEU0NKa1J6LTN1SmRmdjVWNGwzR0QtS1ljSjlxa0kxTkF0MG1JalNHN2EyNk9mX2FHOWJsSzRHQTR6cWNiVVJ5ZnZJT0tWVlc4R0Q5aXVwN3VGbnFXTVVBbXBmOG1n?oc=5",
+        "topic": "退職金制度",
+        "label": "国内報道・発表",
+        "tip": "調査年、企業規模、業種、母数を確認し、同規模の企業と比べる。 退職時の選択肢と手続き期限を整理しよう。",
+        "original": "【新レポート発行】2026年度「人事・退職給付一体サーベイ」の調査結果 | 三菱ＵＦＪ信託銀行株式会社のプレスリリース"
+      },
+      {
+        "kind": "学術研究",
+        "key": "cashflowprojectionanalysisofadefinedbenefitpensionfundundermembershipfreezingconditionsinindonesia",
+        "date": "2026-08-14",
+        "title": "インドネシアにおける加盟凍結条件下の定められた利益年金基金の現金流予測分析",
+        "source": "研究掲載誌（Inkubis : Jurnal Ekonomi dan Bisnis）",
+        "link": "https://doi.org/10.59261/inkubis.v8i2.365",
+        "topic": "退職金制度",
+        "label": "研究",
+        "tip": "対象集団、比較群、効果量を原文で確認し、日本の職場に当てはまるか検討する。 退職時の選択肢と手続き期限を整理しよう。",
+        "original": "Cash Flow Projection Analysis of a Defined Benefit Pension Fund Under Membership Freezing Conditions in Indonesia"
+      }
+    ],
+    "failed": [
+      "カフェテリアプランの一部"
+    ]
+  },
+  {
     "date": "2026-12-26",
     "rows": [
       {
