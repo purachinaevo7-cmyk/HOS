@@ -1,5 +1,63 @@
 [
   {
+    "date": "2026-12-28",
+    "rows": [
+      {
+        "kind": "企業事例",
+        "key": "ideco企業型dc12月から掛金上限引き上げでどうなる要点だけをざっくり解説ideco加入者2026年11月速報",
+        "date": "2026-11-04",
+        "title": "iDeCo・企業型DC、12月から掛金上限引き上げでどうなる？ 要点だけをざっくり解説【iDeCo加入者2026年11月速報】",
+        "source": "Yahoo!ニュース",
+        "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1VMHRlMTNsdmYxYUhpYmpwaTRXQXcwVXdQV3VCRkVrY1VMdHNIMGhQSG9rM2pnSTcyREVXblk4V1NpSllNOXVPNjlPZS13dWE2THdBejE4ZG55UHhHb1YzMkJjdUcxRHNISVRQMks1OVJJRThVV0YtTi16YzVLZHM?oc=5",
+        "topic": "退職金制度",
+        "label": "国内報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 退職時の選択肢と手続き期限を整理しよう。",
+        "original": "iDeCo・企業型DC、12月から掛金上限引き上げでどうなる？ 要点だけをざっくり解説【iDeCo加入者2026年11月速報】"
+      },
+      {
+        "kind": "企業事例",
+        "key": "ウェルスナビと第一生命投資一任サービスの利用者を対象とした死亡保障の団体保険ウェルス定期保険の取扱開始",
+        "date": "2026-04-13",
+        "title": "ウェルスナビと第一生命、投資一任サービスの利用者を対象とした死亡保障の団体保険「ウェルス定期保険」の取扱開始",
+        "source": "日本経済新聞",
+        "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1hLXNqRnhYUVBKNUJpcFd6OVlJV3dVYVQ2aVdES2RXYUN3VU55cHhKZDFjOWdVc0RtS0YwUGc5b3NSY2c5SlFVR1VzNEw2QW9iMkVHZjNtT1FETjJUVVp0d3kzaldSQ296Z3JiWA?oc=5",
+        "topic": "保障",
+        "label": "国内報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 保障が始まる日と給付期間を確認しよう。",
+        "original": "ウェルスナビと第一生命、投資一任サービスの利用者を対象とした死亡保障の団体保険「ウェルス定期保険」の取扱開始"
+      },
+      {
+        "kind": "統計",
+        "key": "都心オフィスのランチ難民問題が深刻化業界別オフィスランチ実態調査から見えた社員食堂の新たな選択肢とは社食deli導入企業35社のデータから読み解く",
+        "date": "2026-04-03",
+        "title": "都心オフィスの「ランチ難民」問題が深刻化。業界別オフィスランチ実態調査から見えた、社員食堂の新たな選択肢とは？〜社食DELI導入企業35社のデータから読み解く〜",
+        "source": "報道・発表元（PR TIMES）",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9MakJTVmxSbktnQkcxcmZvVFA0TTY5X0d1WEExM1FZWGIxMmprdG9XbXlrdDNlV1lwOXh0bURYYnhLVmVPOWMxZW55TU1iQlVBSEplYnZlVTlubWlGSEtWblVfNE14SlNrMTQ0?oc=5",
+        "topic": "食事補助・社員食堂",
+        "label": "国内報道・発表",
+        "tip": "調査年、企業規模、業種、母数を確認し、同規模の企業と比べる。 勤務帯ごとの利用率と自己負担を比べよう。",
+        "original": "都心オフィスの「ランチ難民」問題が深刻化。業界別オフィスランチ実態調査から見えた、社員食堂の新たな選択肢とは？〜社食DELI導入企業35社のデータから読み解く〜"
+      },
+      {
+        "kind": "学術研究",
+        "key": "tokenizedirainfrastructureaccountscandefined401kpensionplansclosethefinancegap",
+        "date": "2026-07-01",
+        "title": "IRAインフラストラクチャアカウント:定義された401(k)年金計画は財務格差を近づけることができますか?",
+        "source": "研究掲載誌（Journal of Management in Engineering）",
+        "link": "https://doi.org/10.1061/jmenea.meeng-7074",
+        "topic": "退職金制度",
+        "label": "研究",
+        "tip": "対象集団、比較群、効果量を原文で確認し、日本の職場に当てはまるか検討する。 退職時の選択肢と手続き期限を整理しよう。",
+        "original": "Tokenized IRA Infrastructure Accounts: Can Defined 401(k) Pension Plans Close the Finance Gap?"
+      }
+    ],
+    "failed": [
+      "カフェテリアプランの一部",
+      "保障の一部",
+      "食事補助・社員食堂の一部"
+    ]
+  },
+  {
     "date": "2026-12-27",
     "rows": [
       {
