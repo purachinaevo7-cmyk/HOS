@@ -1,5 +1,61 @@
 [
   {
+    "date": "2026-12-29",
+    "rows": [
+      {
+        "kind": "企業事例",
+        "key": "留萌信金本店に冷食常備型社食ランチ1品100円から食堂改装に合わせ導入",
+        "date": "2026-12-28",
+        "title": "留萌信金、本店に冷食常備型社食 ランチ1品100円から、食堂改装に合わせ導入",
+        "source": "ニッキンONLINE",
+        "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAwQkJJbUhqdHFGYk52T3dfNDFXaHVaUVpLdmRhVHFobVRMM0VhMjNFWjVXTU9HQUY1c1BGbEIwNi1WbzdqRWtNWjNVbW5JT0FxQXh6d0d3?oc=5",
+        "topic": "食事補助・社員食堂",
+        "label": "国内報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 勤務帯ごとの利用率と自己負担を比べよう。",
+        "original": "留萌信金、本店に冷食常備型社食 ランチ1品100円から、食堂改装に合わせ導入"
+      },
+      {
+        "kind": "企業事例",
+        "key": "リロクラブカフェテリアｐｌｕｓ申込受付開始業界のパイオニアが豊富な実績とａｉで進化させた新時代のカフェテリアプランをスタートリロクラブ",
+        "date": "2026-01-13",
+        "title": "リロクラブ「カフェテリアＰＬＵＳ+」申込受付開始◆業界のパイオニアが、豊富な実績とＡＩで進化させた新時代のカフェテリアプランをスタート【リロクラブ】",
+        "source": "報道・発表元（Infoseek）",
+        "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1ENzhjZ2RDQVRXMG5NSTA1RTk4TS0yLUJyMlNpdDIwdmZfOFZZMUFidnhiU09ydUEyY2M2YmFvWG56S2c2ZEZ6cE5GZkZyeXk3aXo2T3h0NDVsT0RIY2hPS3VqUF9ydW9ZQlk2YkJhd1VjUQ?oc=5",
+        "topic": "カフェテリアプラン",
+        "label": "国内報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 失効率と選びにくいメニューを確認しよう。",
+        "original": "リロクラブ「カフェテリアＰＬＵＳ+」申込受付開始◆業界のパイオニアが、豊富な実績とＡＩで進化させた新時代のカフェテリアプランをスタート【リロクラブ】"
+      },
+      {
+        "kind": "統計",
+        "key": "非課税枠拡大から3ヶ月ユーザー企業の約3社に1社が食事補助額を増額ほぼ全社978が増額してよかったと回答し利用回数は625増平均利用金額も大幅に伸長",
+        "date": "2026-08-21",
+        "title": "【非課税枠拡大から3ヶ月】 ユーザー企業の約3社に1社が食事補助額を増額。 ほぼ全社（97.8％）が「増額してよかった」と回答し、利用回数は 62.5％増、平均利用金額も大幅に伸長",
+        "source": "報道・発表元（PR TIMES）",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9kTUgtOGx2Z1hNTHpQeld4dmxLRmRNQ09jWVR0NU5LbnNnWS1SN21lbWZNNm1WYWtSTXpZXzAxZnNfNG4tMWtCSHVZUWxneUcwYl9qSEl3VjZHMzg3MVB4RDBKcjVXVDVTN2dJ?oc=5",
+        "topic": "食事補助・社員食堂",
+        "label": "国内報道・発表",
+        "tip": "調査年、企業規模、業種、母数を確認し、同規模の企業と比べる。 勤務帯ごとの利用率と自己負担を比べよう。",
+        "original": "【非課税枠拡大から3ヶ月】 ユーザー企業の約3社に1社が食事補助額を増額。 ほぼ全社（97.8％）が「増額してよかった」と回答し、利用回数は 62.5％増、平均利用金額も大幅に伸長"
+      },
+      {
+        "kind": "学術研究",
+        "key": "definedcontributionpensionschemedernatokeinarbeitslohndurchauszahlungenausdemdefinedcontributionpensionschemedernato",
+        "date": "2026-07-01",
+        "title": "定義 寄付年金制度:NATOの定義 寄付け年金制度:Kain Arbeitslohn durch Auszahlungen aus dem",
+        "source": "研究掲載誌（Internationale SteuerRundschau）",
+        "link": "https://doi.org/10.9785/isr-2026-150703",
+        "topic": "退職金制度",
+        "label": "研究",
+        "tip": "対象集団、比較群、効果量を原文で確認し、日本の職場に当てはまるか検討する。 退職時の選択肢と手続き期限を整理しよう。",
+        "original": "Defined Contribution Pension Scheme der NATO: Kein Arbeitslohn durch Auszahlungen aus dem Defined Contribution Pension Scheme der NATO"
+      }
+    ],
+    "failed": [
+      "食事補助・社員食堂の一部"
+    ]
+  },
+  {
     "date": "2026-12-28",
     "rows": [
       {
