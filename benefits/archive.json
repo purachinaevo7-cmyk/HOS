@@ -1,5 +1,63 @@
 [
   {
+    "date": "2026-12-31",
+    "rows": [
+      {
+        "kind": "企業事例",
+        "key": "はぐくみ企業年金導入法人の従業員向けに制度紹介ショート動画を公開株式会社ベタープレイスのプレスリリース",
+        "date": "2026-10-28",
+        "title": "「はぐくみ企業年金」導入法人の従業員向けに、制度紹介ショート動画を公開 | 株式会社ベター・プレイスのプレスリリース",
+        "source": "報道・発表元（PR TIMES）",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE91aWhkdG5XV3FiWktiUGdwSkxjbzR3UzZRdDFSVk94cVJ2dkVaV3FORW9HQTBuMG1XMzd6VVJwR19qNDduX3hHa1FYR1VxNkVYOUpDV2pFTzJvTWoyZEdPNkRjMV9NdGQzNWRB?oc=5",
+        "topic": "退職金制度",
+        "label": "国内報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 退職時の選択肢と手続き期限を整理しよう。",
+        "original": "「はぐくみ企業年金」導入法人の従業員向けに、制度紹介ショート動画を公開 | 株式会社ベター・プレイスのプレスリリース"
+      },
+      {
+        "kind": "企業事例",
+        "key": "オフィスで麻辣湯食べ放題株式会社kiii社食サービスmartanforofficeを導入しさらなる福利厚生の充実へ",
+        "date": "2026-10-14",
+        "title": "オフィスで麻辣湯食べ放題！株式会社Kiii、社食サービス「MARTAN for Office」を導入し、さらなる福利厚生の充実へ",
+        "source": "報道・発表元（PR TIMES）",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9MM21yazNPZGRtNThZZFhOekdNNW1QZ0haQTlYTFNvcU9taVZQNm81UkJyN0NPSkZEeExKVHJzVVV3RndNN2JfQnJxMHZRR2xuV2xpOW45aDdzSGpSVG5oZGRydFJCcURQYm5N?oc=5",
+        "topic": "食事補助・社員食堂",
+        "label": "国内報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 勤務帯ごとの利用率と自己負担を比べよう。",
+        "original": "オフィスで麻辣湯食べ放題！株式会社Kiii、社食サービス「MARTAN for Office」を導入し、さらなる福利厚生の充実へ"
+      },
+      {
+        "kind": "統計",
+        "key": "調査レポート食事補助がある会社員の約7割が職場満足度出社意欲に影響していると実感社食deliが全国400名に調査",
+        "date": "2026-07-31",
+        "title": "【調査レポート】食事補助がある会社員の約7割が「職場満足度・出社意欲に影響している」と実感 社食DELIが全国400名に調査",
+        "source": "報道・発表元（PR TIMES）",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1pRXROa3NZNkRXUXFXY0RoOE8tR2NwRjBaSWFxb1Q2TnhhWkNvRC05ZV9HWEMyQ252enhKMHF5cl9DVEl3V1FiT2h3OS1BaVpHTmhLdHJXQkhKR3V4R1VKNXAyRjdNQ21xeVRv?oc=5",
+        "topic": "食事補助・社員食堂",
+        "label": "国内報道・発表",
+        "tip": "調査年、企業規模、業種、母数を確認し、同規模の企業と比べる。 勤務帯ごとの利用率と自己負担を比べよう。",
+        "original": "【調査レポート】食事補助がある会社員の約7割が「職場満足度・出社意欲に影響している」と実感 社食DELIが全国400名に調査"
+      },
+      {
+        "kind": "学術研究",
+        "key": "accruedbenefitcostmethodsforahypotheticaldefinedbenefitpensionschemeforindonesianportworkers",
+        "date": "2026-12-24",
+        "title": "インドネシアの港湾労働者のための仮想定めの利息年金制度のための認定利息コスト方法",
+        "source": "研究掲載誌（Journal of Global Education and Multidisciplinary Research）",
+        "link": "https://doi.org/10.67756/jgemr.v1i3.167",
+        "topic": "退職金制度",
+        "label": "研究",
+        "tip": "対象集団、比較群、効果量を原文で確認し、日本の職場に当てはまるか検討する。 退職時の選択肢と手続き期限を整理しよう。",
+        "original": "Accrued Benefit Cost Methods for a Hypothetical Defined Benefit Pension Scheme for Indonesian Port Workers"
+      }
+    ],
+    "failed": [
+      "カフェテリアプランの一部",
+      "保障の一部",
+      "食事補助・社員食堂の一部"
+    ]
+  },
+  {
     "date": "2026-12-30",
     "rows": [
       {
