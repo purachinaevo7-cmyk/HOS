@@ -1,5 +1,61 @@
 [
   {
+    "date": "2027-01-02",
+    "rows": [
+      {
+        "kind": "企業事例",
+        "key": "インフレ下の企業年金3給付増額コスト少なく運用好調余剰金を活用三菱ufj信託銀常務執行役員三木健氏",
+        "date": "2026-09-30",
+        "title": "インフレ下の企業年金(3)「給付増額、コスト少なく」 運用好調、余剰金を活用 三菱UFJ信託銀・常務執行役員 三木健氏",
+        "source": "日本経済新聞",
+        "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBIcHE0WkFqYjZjYWkxblpzQXVtLWlnd1NoYlQ2LVRmV2I5QXBadDRhMDEwZi1LWHRTUldYM0FCV1U1YnRmOHBPek9neERNbVFPeVZpcnJvcXlHVEU1dkJXYnRUa3Q3QWRuTmlyTw?oc=5",
+        "topic": "退職金制度",
+        "label": "国内報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 退職時の選択肢と手続き期限を整理しよう。",
+        "original": "インフレ下の企業年金(3)「給付増額、コスト少なく」 運用好調、余剰金を活用 三菱UFJ信託銀・常務執行役員 三木健氏"
+      },
+      {
+        "kind": "企業事例",
+        "key": "社員の毎日に寄り添う福利厚生をティーコム株式会社食事補助制度まる得ランチを拡充",
+        "date": "2026-09-29",
+        "title": "社員の「毎日」に寄り添う福利厚生を。ティーコム株式会社、食事補助制度「まる得ランチ」を拡充",
+        "source": "報道・発表元（PR TIMES）",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBZQjJpb2p5OUxLTkdsT0RjUjhsZDhLQ3B0cEZHb3FjZTdWaXFXZEZNYUdmQ1N2RlBVOFF2YklQUWVTbDNSeWl3VWp3TlFyWnFrdUtlemkzLTBzd1pwMTVURUxqRGNneXBlTko0?oc=5",
+        "topic": "食事補助・社員食堂",
+        "label": "国内報道・発表",
+        "tip": "対象社員・会社負担額・移行措置を自社の現行制度と比べる。 勤務帯ごとの利用率と自己負担を比べよう。",
+        "original": "社員の「毎日」に寄り添う福利厚生を。ティーコム株式会社、食事補助制度「まる得ランチ」を拡充"
+      },
+      {
+        "kind": "統計",
+        "key": "物価高が直撃する従業員の食生活と企業の食事支援の実態964が物価高による従業員の食費負担増を実感食事補助導入にあたり9割超が集計管理の手間をハードルと回答",
+        "date": "2026-05-13",
+        "title": "【物価高が直撃する従業員の食生活と、企業の食事支援の実態】96.4%が、物価高による「従業員の食費負担増」を実感 食事補助導入にあたり9割超が「集計・管理の手間」をハードルと回答",
+        "source": "報道・発表元（PR TIMES）",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5yTndSZjVDMFJDMlpQc2tVMVJvT2tkWWxhZjdsWHVFV0JOS0Jha0VUZlF0aEVCRWZGWWpjYzh1SmJoTjFhZEpwUlVBU1dIbjZRaVRyWE9TUXowQ0tRbWFfeEZPVGtUTFZERmVj?oc=5",
+        "topic": "食事補助・社員食堂",
+        "label": "国内報道・発表",
+        "tip": "調査年、企業規模、業種、母数を確認し、同規模の企業と比べる。 勤務帯ごとの利用率と自己負担を比べよう。",
+        "original": "【物価高が直撃する従業員の食生活と、企業の食事支援の実態】96.4%が、物価高による「従業員の食費負担増」を実感 食事補助導入にあたり9割超が「集計・管理の手間」をハードルと回答"
+      },
+      {
+        "kind": "学術研究",
+        "key": "forwhatbenefitstaterighttoworklawsandemployerprovidedretirementandhealthinsurancebenefits",
+        "date": "2026-07-01",
+        "title": "何のために利益を得るか? 国家労働法と雇用者が提供する年金及び医療保険の補助金",
+        "source": "研究掲載誌（Social Forces）",
+        "link": "https://doi.org/10.1093/sf/soag086",
+        "topic": "保障",
+        "label": "研究",
+        "tip": "対象集団、比較群、効果量を原文で確認し、日本の職場に当てはまるか検討する。 保障が始まる日と給付期間を確認しよう。",
+        "original": "For what benefit? State Right to Work laws and employer-provided retirement and health insurance benefits"
+      }
+    ],
+    "failed": [
+      "退職金制度の一部"
+    ]
+  },
+  {
     "date": "2027-01-01",
     "rows": [
       {
